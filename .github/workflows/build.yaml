@@ -4,12 +4,22 @@ on:
   push:
     branches:
       - main
-      - 'upstream/**'
+    paths-ignore:
+      - 'README.md'
+      - 'assets/**'
+      - '.gitignore'
+      - 'LICENSE'
   pull_request:
+    paths-ignore:
+      - 'README.md'
+      - 'assets/**'
+      - '.gitignore'
+      - 'LICENSE'
+  workflow_dispatch:
 
 concurrency:
   group: build-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -35,7 +45,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Build with Gradle
-        run: ./gradlew chiseledBuild -PisReleaseBuild=true
+        run: ./gradlew chiseledBuild -PisReleaseBuild=true --max-workers=2
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
