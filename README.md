@@ -31,7 +31,6 @@
 * 🌐 **сайт:** [foxward.com](https://foxward.com)
 * 💬 **discord:** [foxward.com/discord](https://foxward.com/discord)
 * 📢 **telegram:** [t.me/foxward_srv](https://t.me/foxward_srv)
-
 * 📦 **fair freecam (foxward):** [github.com/dzibebo/Fair_Freecam](https://github.com/dzibebo/Fair_Freecam)
 * 🧭 **original freecam:** [github.com/MinecraftFreecam/Freecam](https://github.com/MinecraftFreecam/Freecam)
 * 🛡️ **fair freecam (upstream):** [github.com/balutaeugen/Fair_Freecam](https://github.com/balutaeugen/Fair_Freecam)
