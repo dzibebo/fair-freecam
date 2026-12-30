@@ -1,81 +1,52 @@
-# Freecam
-[![Crowdin](https://badges.crowdin.net/freecam/localized.svg)](https://crowdin.com/project/freecam)
+# fair freecam
 
-<!-- website:start id="description" -->
+🍺 честный freecam, собранный на базе оригинального freecam 1.6.1 специально для сервера foxward. | 🍹 a fair freecam built on original freecam 1.6.1 specially for the foxward server.
 
-This mod allows you to control your camera separately from your player. While it is enabled, you can fly around and travel through blocks within your render distance. Disabling it will restore you to your original position. This can be useful for quickly inspecting builds and exploring your world. 
+---
 
-This mod works in multiplayer, but may be considered cheating on some servers.
-It is your responsibility to check **all** relevant rules **before** using this mod.
+🍹 данный мод основан на последней версии оригинального freecam (`1.6.1`) и адаптирован под правила сервера foxward.  
+🌺 все спорные и читерские функции вырезаны:
+* 🧱 **честная коллизия** — камера больше не может летать сквозь блоки и сущностей (`noPhysics`, `BlockStateBaseMixin` и `InBlockOverlayMixin` удалены, поршни двигают камеру, позиции штатива проверяются на коллизию).
+* 🌊 **ванильный туман** — нормальный подводный туман, лава и рыхлый снег сохраняются без обходов (`showSubmersion` удалён).
+* 🚫 **без чит-визуалов и удалённых действий** — убраны `fullBright`, `outlinePlayer`, `KEY_OUTLINE_TOGGLE` и взаимодействия с миром от лица камеры; заморозка игрока работает только в приватной одиночной игре.
+* 🕸️ **исправления upstream** — добавлен фикс вращающихся спавнеров мобов (`ClientLevelPlayersMixin`) и корректный расчёт чанков (`Math.floor`).
 
-<!-- website:stop -->
+🧩 поддерживаемые версии (только **fabric**): minecraft `26.2`, `26.3`, `26.4` (включая `26.4.1`).  
+📌 проект использует код оригинального **freecam** и наработки **fair freecam**. при распространении обязательно указывайте ссылки на оригинальные репозитории и всех авторов.
 
-While Freecam should only affect the client, it **may be possible** for servers to detect the mod being installed through various exploits in Minecraft,
-modding platforms, or this mod.  
-Here's a [real example](https://github.com/MinecraftFreecam/Freecam/issues/196) that exploited translation keys. 
+---
 
-To paraphrase our license, we are not responsible for any damages or liability related to Freecam.
-Among other things, this means it's not our fault if you get banned from a server.
-Here's the [full license](./LICENSE).
+🍷 this mod is based on the latest original freecam (`1.6.1`) and tailored for the foxward server.  
+🍥 all controversial and cheat-like features have been removed:
+* 🧱 **fair collision** — the camera cannot fly through blocks or entities (`noPhysics`, `BlockStateBaseMixin`, and `InBlockOverlayMixin` removed, pistons move the camera, tripod restore validates collisions and pose).
+* 🌊 **vanilla fog** — normal water, lava, and powdered snow fog are preserved with no bypass (`showSubmersion` removed).
+* 🚫 **no cheat visuals or remote actions** — removed `fullBright`, `outlinePlayer`, `KEY_OUTLINE_TOGGLE`, and remote camera interactions; player freeze is restricted to private singleplayer worlds only.
+* 🕸️ **upstream fixes** — includes the mob spawner spinning fix (`ClientLevelPlayersMixin`) and proper negative chunk coordinate handling (`Math.floor`).
 
-## Contributing
+🧩 supported versions (**fabric** only): minecraft `26.2`, `26.3`, `26.4` (including `26.4.1`).  
+📌 this project builds upon the original **freecam** and **fair freecam**. when redistributing, please include links to the upstream repositories and credit all original authors.
 
-<!-- website:start id="contribution" -->
+---
 
-You can contribute to Freecam by opening or investigating issues, translating the mod to your language, or contributing code.
-See the [contributing guide](https://github.com/MinecraftFreecam/Freecam/blob/main/CONTRIBUTING.md) for more detail!
+### ссылки / links
 
-<!-- website:stop -->
-<!-- website:start id="config" -->
+* 🌐 **сайт:** [foxward.com](https://foxward.com)
+* 💬 **discord:** [foxward.com/discord](https://foxward.com/discord)
+* 📢 **telegram:** [t.me/foxward_srv](https://t.me/foxward_srv)
 
-## Keybinds
+* 📦 **fair freecam (foxward):** [github.com/dzibebo/Fair_Freecam](https://github.com/dzibebo/Fair_Freecam)
+* 🧭 **original freecam:** [github.com/MinecraftFreecam/Freecam](https://github.com/MinecraftFreecam/Freecam)
+* 🛡️ **fair freecam (upstream):** [github.com/balutaeugen/Fair_Freecam](https://github.com/balutaeugen/Fair_Freecam)
+* ⚙️ **requirements (fabric):** [fabric api](https://modrinth.com/mod/fabric-api) · [mod menu](https://modrinth.com/mod/modmenu) (optional)
 
-| Name           | Description                                                                                                             | Default Bind |
-|----------------|-------------------------------------------------------------------------------------------------------------------------|--------------|
-| Toggle Freecam | Enables/disables Freecam                                                                                                | `F4`         |
-| Config GUI     | Opens the settings screen.                                                                                              | `Unbound`    |
-| Control Player | Transfers control back to your player, but retains your current perspective (Can only be used while Freecam is active.) | `Unbound`    |
-| Reset Tripod   | Resets a tripod\* camera when pressed in combination with any of the hotbar keys                                        | `Unbound`    |
+---
 
-\*The freecam bind can also be used in conjunction with any of the hotbar keys (`F4` + `1`...`9`) to enter "tripod" mode. This enables you to set up multiple cameras with differing perspectives, and switch between them at will.
+### авторы / creators
 
-## Movement Options
+* **dzibebo** — fork maintainer, foxward edition
+* **m1dLL3 (balutaeugen)** — fair freecam author
+* **hashalite & Matt Sturgeon** — original freecam authors
 
-| Name             | Description                                                                                                                                                 | Default Value |
-|------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
-| Flight Mode      | The type of flight used by freecam.<br /><br />**Options:**<br />- `DEFAULT` : Static velocity with no drifting<br />- `CREATIVE` : Vanilla creative flight | `DEFAULT`     |
-| Horizontal Speed | The horizontal speed of freecam.                                                                                                                            | `1.0`         |
-| Vertical Speed   | The vertical speed of freecam.                                                                                                                              | `1.0`         |
+---
 
-## Visual Options
-
-| Name                | Description                                                                                                                                                                                                                                         | Default Value |
-|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
-| Initial Perspective | The initial perspective of the camera.<br /><br />**Options:**<br />- `FIRST_PERSON` : The player's perspective<br />- `THIRD_PERSON` : Behind the player<br />- `THIRD_PERSON_MIRROR` : In front of the player<br />- `INSIDE` : Inside the player | `INSIDE`      |
-| Show Player         | Shows your player in its original position.                                                                                                                                                                                                         | `true`        |
-| Show Hand           | Whether you can see your hand in freecam.                                                                                                                                                                                                           | `false`       |
-| Full Brightness     | Increases brightness while in freecam.                                                                                                                                                                                                              | `false`       |
-
-## Utility Options
-
-| Name              | Description                                                                                                                                                              | Default Value |
-|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
-| Disable on Damage | Disables freecam when damage is received.                                                                                                                                | `true`        |
-| Freeze Player     | Prevents player movement while freecam is active.<br />**WARNING: Multiplayer usage not advised.**                                                                       | `false`       |
-| Allow Interaction | Whether you can interact with blocks/entities in freecam.<br />**WARNING: Multiplayer usage not advised.**                                                               | `false`       |
-| Interaction Mode  | The source of block/entity interactions.<br /><br />**Options:**<br />- `CAMERA` : Interactions come from the camera<br />- `PLAYER` : Interactions come from the player | `CAMERA`      |
-
-## Notification Options
-
-| Name                  | Description                                             | Default Value |
-|-----------------------|---------------------------------------------------------|---------------|
-| Freecam Notifications | Notifies you when entering/exiting freecam.             | `true`        |
-| Tripod Notifications  | Notifies you when entering/exiting tripod cameras.<br/> | `true`        |
-
-<!-- website:stop -->
-
-## Requirements
-
-### Fabric
-- [Fabric API](https://modrinth.com/mod/fabric-api)
-- [Mod Menu](https://modrinth.com/mod/modmenu) (Optional)
+<img src="branding/banner.png" alt="fair freecam" width="1920" />

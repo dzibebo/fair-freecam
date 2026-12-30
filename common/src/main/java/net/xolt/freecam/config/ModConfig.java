@@ -9,6 +9,7 @@ import net.xolt.freecam.config.load.ConfigLoader;
 import net.xolt.freecam.config.load.ConfigSerializer;
 import net.xolt.freecam.config.load.ModConfigLoader;
 import net.xolt.freecam.config.load.RawJsonPreservingSerializer;
+import net.xolt.freecam.config.model.FairRestrictions;
 import net.xolt.freecam.config.model.FlightMode;
 import net.xolt.freecam.config.model.ModConfigDTO;
 import net.xolt.freecam.config.model.ModConfigImpl;
@@ -42,6 +43,11 @@ public interface ModConfig {
         return ConfigControllerRegistry.get(ModConfigImpl.class).getConfig();
     }
 
+    static boolean isFreezePlayerAvailable() {
+        var server = MC.getSingleplayerServer();
+        return FairRestrictions.canFreezePlayer(server != null, server != null && server.isPublished());
+    }
+
     FlightMode getFlightMode();
 
     double getHorizontalSpeed();
@@ -62,27 +68,13 @@ public interface ModConfig {
         return !shouldShowHand();
     }
 
-    boolean isFullBrightEnabled();
-
-    boolean shouldShowSubmersionFog();
-
-    default boolean shouldHideSubmersionFog() {
-        return !shouldShowSubmersionFog();
-    }
-
     boolean shouldDisableOnDamage();
 
     boolean shouldFreezePlayer();
-
-    boolean shouldPreventInteractions();
-
-    boolean allowInteractionsFromPlayer();
 
     boolean isRestrictedOnServer(String serverIp);
 
     boolean shouldNotifyFreecam();
 
     boolean shouldNotifyTripod();
-
-    boolean shouldOutlinePlayer();
 }

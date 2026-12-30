@@ -29,7 +29,6 @@ tooltip = "Cómo la cámara se mueve."
     label = "Velocidad Vertical"
     tooltip = "La velocidad vertical de Freecam."
 
-
 [freecam.config.visual]
 label = "Opciones Visuales"
 tooltip = "La apariencia de Freecam."
@@ -50,19 +49,6 @@ tooltip = "La apariencia de Freecam."
   label = "Mostrar Mano"
   tooltip = "Si puedes ver tu mano en Freecam."
 
-  [freecam.config.visual.fullBright]
-  label = "Brillo Máximo"
-  tooltip = "Aumenta el brillo mientras se usa Freecam."
-
-  [freecam.config.visual.showSubmersionFog]
-  label = "Mostrar Borrosidad de Sumersión"
-  tooltip = "Si ves borrosidad al estar bajo el agua, en lava o en nieve en polvo."
-
-  [freecam.config.visual.outlinePlayer]
-  label = "Resaltar Jugador"
-  "tooltip[0]" = "Aplica un resalte a tu jugador al activar Freecam."
-  "tooltip[1]" = 'Este resalte también puede ser controlado utilizando la tecla "Activar Resalte en el Jugador".'
-
 [freecam.config.utility]
 label = "Opciones de Utilidad"
 tooltip = "Mejoras de freecam."
@@ -74,18 +60,7 @@ tooltip = "Mejoras de freecam."
   [freecam.config.utility.freezePlayer]
   label = "Congelar Jugador"
   "tooltip[0]" = "Previene movimiento del jugador mientras freecam está activo."
-  "tooltip[1]" = "§cADVERTENCIA: No se aconseja usar en Multijugador."
-
-[freecam.config.utility.interact.allow]
-label = "Permitir Interacción"
-"tooltip[0]" = "Si puedes interactuar con bloques/entidades en freecam."
-"tooltip[1]" = "§cADVERTENCIA: No se aconseja usar en Multijugador."
-
-[freecam.config.utility.interact.mode]
-label = "Modo de Interacción"
-tooltip = "La fuente de las interacciones con bloques/entidades."
-CAMERA = "Cámara"
-PLAYER = "Jugador"
+  "tooltip[1]" = "Solo para un jugador (no disponible en LAN ni en servidores remotos)."
 
 [freecam.config.servers]
 label = "Opciones de Multijugador"

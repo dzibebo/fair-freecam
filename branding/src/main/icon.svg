@@ -1,66 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 512 512" width="512" height="512" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <mask id="cutouts">
-      <rect width="100%" height="100%" fill="white"/>
-      <rect id="flash" x="338" y="186" width="78" height="22" rx="1" fill="black"/>
-      <circle id="outer-lens" cx="256" cy="278" r="88" fill="black"/>
-      <circle id="inner-lens" cx="256" cy="278" r="56" fill="white"/>
-      <path
-        id="f-glyph"
-        fill="black"
-        d="
-          M240 252
-          A1 1 0 0 1 241 251
-          H271
-          A1 1 0 0 1 272 252
-
-          V263
-          A1 1 0 0 1 271 264
-          H252
-
-          V273
-          H270
-          A1 1 0 0 1 271 274
-
-          V285
-          A1 1 0 0 1 270 286
-          H252
-
-          V307
-          A1 1 0 0 1 251 308
-          H241
-          A1 1 0 0 1 240 307
-
-          Z
-        "
-      />
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16131c"/>
+      <stop offset="55%" stop-color="#1e1828"/>
+      <stop offset="100%" stop-color="#2a1f36"/>
+    </linearGradient>
+    <radialGradient id="amber-glow" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#ea580c" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#16131c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fox-orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="35%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="lens-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="50%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="bracket-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0.55"/>
+    </linearGradient>
+    <mask id="camera-cutouts">
+      <rect width="512" height="512" fill="#ffffff"/>
+      <rect x="328" y="198" width="48" height="22" rx="6" ry="6" fill="#000000"/>
+      <circle cx="256" cy="272" r="78" fill="#000000"/>
     </mask>
   </defs>
-  <rect id="background" width="512" height="512" fill="#850000"/>
+
+  <!-- Deep obsidian-violet backdrop -->
+  <rect width="512" height="512" fill="url(#bg-grad)"/>
+  <rect width="512" height="512" fill="url(#amber-glow)"/>
+
+  <!-- Minimal viewfinder corner brackets -->
+  <path d="M58 118 V74 A16 16 0 0 1 74 58 H118" fill="none" stroke="url(#bracket-grad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M394 58 H438 A16 16 0 0 1 454 74 V118" fill="none" stroke="url(#bracket-grad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 394 V438 A16 16 0 0 0 74 454 H118" fill="none" stroke="url(#bracket-grad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M394 454 H438 A16 16 0 0 0 454 438 V394" fill="none" stroke="url(#bracket-grad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Subtle inner border line -->
+  <rect x="92" y="92" width="328" height="328" rx="44" ry="44" fill="none" stroke="#fb923c" stroke-opacity="0.14" stroke-width="4"/>
+
+  <!-- Camera body with fox-ear styled top chamfer -->
   <path
-    id="camera"
-    mask="url(#cutouts)"
-    fill="#d40000"
+    mask="url(#camera-cutouts)"
+    fill="url(#fox-orange)"
     d="
-      M80 190
-      C80 175 83 170 104 170
-
-      H185
-      A1 1 0 0 0 186 169
-      C190 134 190 128 209 128
-
-      H303
-      C322 128 322 134 327 170
-      H412
-
-      C429 170 432 175 432 190
-      V366
-      C432 381 430 386 412 386
-
-      H100
-      C82 386 80 381 80 366
+      M102 204
+      C102 184 114 174 134 174
+      H176
+      L202 134
+      C207 126 214 122 224 122
+      H288
+      C298 122 305 126 310 134
+      L336 174
+      H378
+      C398 174 410 184 410 204
+      V348
+      C410 368 398 378 378 378
+      H134
+      C114 378 102 368 102 348
       Z
     "
   />
+
+  <!-- Dark lens well -->
+  <circle cx="256" cy="272" r="76" fill="#16131c"/>
+
+  <!-- Glowing amber aperture ring -->
+  <circle cx="256" cy="272" r="64" fill="none" stroke="url(#lens-ring)" stroke-width="10"/>
+
+  <!-- Subtle reticle ticks on aperture -->
+  <line x1="256" y1="200" x2="256" y2="218" stroke="#fde68a" stroke-opacity="0.8" stroke-width="6" stroke-linecap="round"/>
+  <line x1="256" y1="326" x2="256" y2="344" stroke="#fde68a" stroke-opacity="0.8" stroke-width="6" stroke-linecap="round"/>
+  <line x1="184" y1="272" x2="202" y2="272" stroke="#fde68a" stroke-opacity="0.8" stroke-width="6" stroke-linecap="round"/>
+  <line x1="310" y1="272" x2="328" y2="272" stroke="#fde68a" stroke-opacity="0.8" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Clean inner lens disc with geometric 'F' mark -->
+  <circle cx="256" cy="272" r="46" fill="#231c2e"/>
+  <path
+    fill="url(#fox-orange)"
+    d="
+      M236 244
+      C236 240 239 238 243 238
+      H278
+      C281 238 283 240 283 243
+      V250
+      C283 253 281 255 278 255
+      H253
+      V266
+      H274
+      C277 266 279 268 279 271
+      V277
+      C279 280 277 282 274 282
+      H253
+      V302
+      C253 305 251 307 248 307
+      H241
+      C238 307 236 305 236 302
+      Z
+    "
+  />
+  <!-- Small warm lens glint -->
+  <circle cx="282" cy="238" r="6" fill="#fef3c7" fill-opacity="0.65"/>
 </svg>
