@@ -11,12 +11,6 @@ public class ClothConfigScreenProvider implements ConfigScreenProvider, Optional
 
     private @Nullable ModConfigScreenFactory factory;
 
-    /**
-     * Init {@link #factory} lazily, so that {@link ModConfigScreenFactory} is not class-loaded immediately.
-     * <p>
-     * This gives consumers an opportunity to test {@link ClothConfigScreenProvider#isAvailable()} before use.
-     * @return {@link #factory} initialized
-     */
     private ModConfigScreenFactory factory() {
         if (factory == null) {
             factory = new ModConfigScreenFactory(ConfigControllerRegistry.get(ModConfigDTO.class));

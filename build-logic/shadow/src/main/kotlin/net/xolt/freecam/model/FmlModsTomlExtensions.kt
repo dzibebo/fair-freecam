@@ -1,16 +1,5 @@
 package net.xolt.freecam.model
 
-/**
- * Merge nested data from two [FmlModsToml]s.
- *
- * Top-level fields from this [FmlModsToml] are kept as-is, while "nested" fields are merged:
- * - [mods]
- * - [dependencies]
- * - [mixins]
- * - [accessTransformers]
- *
- * Top-level defaults (like [logoFile]) are pushed down using [pushDownDefaults] to preserve semantics.
- */
 internal infix fun FmlModsToml.mergeWith(incoming: FmlModsToml): FmlModsToml {
     val self = this.pushDownDefaults()
     val other = incoming.pushDownDefaults()
@@ -22,10 +11,6 @@ internal infix fun FmlModsToml.mergeWith(incoming: FmlModsToml): FmlModsToml {
     )
 }
 
-/**
- * Merges nullable dependency maps.
- * Combines keys and concatenates matching mod ID lists.
- */
 private fun mergeDependencies(
     base: Map<String, List<FmlDependencyEntry>>?,
     incoming: Map<String, List<FmlDependencyEntry>>?
@@ -40,9 +25,6 @@ private fun mergeDependencies(
     }
 }
 
-/**
- * Merges nullable lists.
- */
 private fun <T> mergeLists(base: List<T>?, incoming: List<T>?): List<T>? {
     if (base == null && incoming == null) return null
     return (base ?: emptyList()) + (incoming ?: emptyList())

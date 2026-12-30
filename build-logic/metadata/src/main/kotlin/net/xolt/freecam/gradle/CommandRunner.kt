@@ -26,8 +26,7 @@ internal class GradleCommandRunner(private val providers: ProviderFactory) : Com
             stderr = exec.standardError.asText.orNull,
         )
     } catch (_: ProcessExecutionException) {
-        // ProcessExecutionException occurs when the command can't be executed,
-        // typically because git isn't on the PATH
+
         null
     }
 }

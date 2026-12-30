@@ -21,10 +21,6 @@ import static net.xolt.freecam.Freecam.MC;
 
 public interface ModConfig {
 
-    /**
-     * Called once, early during mod initialization.
-     * Will load config from disk and perform internal setup.
-     */
     static void setup() {
         Path configDir = MC.gameDirectory.toPath().resolve("config");
         ConfigSerializer<?> serializer = new RawJsonPreservingSerializer();

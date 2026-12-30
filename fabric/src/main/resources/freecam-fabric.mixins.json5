@@ -8,11 +8,7 @@
     "minVersion": "${mixinExtrasMinVersion}"
   },
   "client": [
-    //? if >=26.2 {
     "LevelExtractorMixin"
-    //? } else {
-    /*"LevelRendererMixin"
-    *///? }
   ],
   "injectors": {
     "defaultRequire": 1

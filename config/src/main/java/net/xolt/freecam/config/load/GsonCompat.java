@@ -15,13 +15,6 @@ final class GsonCompat {
 
     private GsonCompat() {}
 
-    /**
-     * Polyfill for Gson &lt;2.8.6 {@link JsonParser#parseReader(Reader)}.
-     *
-     * @param reader JSON text
-     * @return a parse tree of {@link JsonElement}s corresponding to the specified JSON
-     * @throws JsonParseException if there is an IOException or if the specified text is not valid JSON
-     */
     public static JsonElement parse(Reader reader) throws JsonIOException, JsonSyntaxException {
         if (PARSE_READER != null) {
             try {
@@ -35,9 +28,6 @@ final class GsonCompat {
         return gson.fromJson(reader, JsonElement.class);
     }
 
-    /**
-     * Polyfill for Gson &lt;2.8.2 {@link JsonElement#deepCopy()}.
-     */
     @SuppressWarnings("unchecked")
     public static <T extends JsonElement> T deepCopy(T element) {
         if (DEEP_COPY != null) {

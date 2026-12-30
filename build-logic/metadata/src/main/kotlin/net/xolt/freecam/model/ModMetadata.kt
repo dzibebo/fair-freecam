@@ -28,7 +28,6 @@ private class ProjectModMetadata(
     override val loader: String
         get() = requireStonecutter("loader").branch.id
 
-    // Read `description` from the en_US i18n source file
     override val description: String by lazy {
         project
             .project(":i18n")
@@ -46,15 +45,15 @@ private class ProjectModMetadata(
             .mapNotNull { (key, value) ->
                 if (value is String) key to value else null
             }
-            // Collect relationship properties
+
             .mapNotNull { (key, value) ->
                 val path = key.split('.')
                 if (path.size == 3 && path[0] == "relationship") path[1] to (path[2] to value)
                 else null
             }
-            // Group by relationship name
+
             .groupBy({ it.first }, { it.second })
-            // Construct a Relationship object
+
             .mapNotNull { (name, fields) ->
                 val props = fields.toMap()
                 val type = props["type"]

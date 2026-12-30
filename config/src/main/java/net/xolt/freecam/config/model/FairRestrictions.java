@@ -1,6 +1,5 @@
 package net.xolt.freecam.config.model;
 
-/** Shared, Minecraft-independent policy for Fair Freecam restrictions. */
 public final class FairRestrictions {
     private FairRestrictions() {}
 

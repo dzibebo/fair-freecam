@@ -230,13 +230,13 @@ class LangDirConverterTest {
     @Test
     fun `rename targets must be unique across input and transformations`() {
         val cases = listOf(
-            // Collides with existing input key
+
             Triple(
                 mapOf("key" to "value", "existing" to "other"),
                 listOf(KeyTransformation("key", true, listOf("existing"))),
                 "'existing'"
             ),
-            // Collides with another transformation
+
             Triple(
                 mapOf("k1" to "v1", "k2" to "v2"),
                 listOf(

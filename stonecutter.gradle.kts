@@ -1,6 +1,3 @@
-// This file represents the version-less `rootProject` (:)
-// Version-agnostic tasks should go here, as well as configuration for stonecutter itself
-
 plugins {
     id("freecam.api")
     id("freecam.release-metadata")
@@ -13,14 +10,13 @@ stonecutter active "26.4"
 stonecutter parameters {
     val meta = node.project.meta
 
-    // Register project dependencies with stonecutter
     meta.deps.asSequence()
         .filter { (key, value) ->
             value.isNotBlank()
         }
         .map { (key, value) ->
             key to when (key) {
-                // Simplify NeoForge PR versions for semver compatibility
+
                 "neoforge_version" ->
                     "(.+)-pr-(\\d+)-.*".toRegex()
                         .matchEntire(value)
@@ -60,8 +56,6 @@ stonecutter parameters {
         else -> JavaVersion.VERSION_1_8
     }.majorVersion
 
-    // Experimental cloth-config dependencies API added in v8.4
-    // Forward-ported to newer versions but not backported to older versions.
     meta.deps["cloth"]?.let { version ->
         constants["cloth_dependencies"] = sc.eval(version, ">=8.4")
     }
@@ -69,25 +63,6 @@ stonecutter parameters {
     replacements {
         string(current.parsed >= "26.3-0") {
             replace("InputConstants.Type.KEYSYM", "InputConstants.Type.KEYBOARD")
-        }
-        string(current.parsed >= "26.0") {
-            replace("accessWidener v2 named", "accessWidener v2 official")
-            replace("GuiGraphics", "GuiGraphicsExtractor")
-            replace("renderTextureOverlay", "extractTextureOverlay")
-            replace("net.minecraft.client.renderer.state.CameraRenderState", "net.minecraft.client.renderer.state.level.CameraRenderState")
-            replace("net.minecraft.client.renderer.state.LevelRenderState", "net.minecraft.client.renderer.state.level.LevelRenderState")
-        }
-        string(current.parsed >= "1.21.11") {
-            replace("ResourceLocation", "Identifier")
-        }
-        string(current.parsed >= "1.20") {
-            replace("canEnterPose(", "wouldNotSuffocateAtTargetPose(")
-            replace("GenericDirtMessageScreen", "GenericMessageScreen")
-        }
-        string(current.parsed >= "1.19") {
-            replace("new net.minecraft.network.chat.TranslatableComponent(", "Component.translatable(")
-            replace("new net.minecraft.network.chat.TextComponent(", "Component.literal(")
-            replace("net.minecraft.network.chat.TextComponent.EMPTY", "Component.empty()")
         }
     }
 }
@@ -112,7 +87,7 @@ tasks.register("chiseledBuild") {
 
         for (node in stonecutter.tree.nodes) {
             val loader = node.branch.id
-            // Only collect from loader subprojects, skip common/cloth-config
+
             if (loader in setOf("common", "cloth-config", "")) continue
 
             val mcVersion = node.metadata.version
@@ -129,7 +104,7 @@ tasks.register("chiseledBuild") {
     }
 }
 tasks.named<Wrapper>("wrapper") {
-    // Use "all" so we get sources and javadoc too
+
     distributionType = Wrapper.DistributionType.ALL
     gradleVersion = "9.9.3"
 }

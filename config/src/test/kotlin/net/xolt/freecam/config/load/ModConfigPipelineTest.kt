@@ -39,21 +39,17 @@ class ModConfigPipelineTest {
 
     @Test
     fun `full pipeline reads, updates, and preserves unknown fields on write`() {
-        // Simulate an older config file on disk
+
         val configFile = loader.filepath
         configFile.writeText("""{"primary": "loaded", "futureSetting": "preserved"}""")
 
-        // Read through the pipeline
         val config = loader.read()
         config.primary shouldBe "loaded"
 
-        // Update domain model
         config.primary = "updated"
 
-        // Write back through the pipeline
         loader.write(config)
 
-        // Verify physical file
         val result = configFile.fromJson<Map<*, *>>()
 
         result shouldBe mapOf(

@@ -14,7 +14,7 @@ public class ModConfigDTO implements RawJsonHolder {
     @Override
     public void setRawJson(@Nullable JsonObject rawJson) {
         this.rawJson = rawJson;
-        // Do not retain removed Fair Freecam options when saving an older configuration.
+
         if (rawJson != null) {
             rawJson.remove("collision");
             if (rawJson.has("utility") && rawJson.get("utility").isJsonObject()) {
@@ -60,7 +60,6 @@ public class ModConfigDTO implements RawJsonHolder {
     public static class ServerConfig {
         public ServerRestriction mode = ServerRestriction.NONE;
 
-        // These must be mutable lists, so no Collections.emptyList()
         public List<String> whitelist = new ArrayList<>();
         public List<String> blacklist = new ArrayList<>();
     }

@@ -16,7 +16,6 @@ import static net.xolt.freecam.Freecam.MC;
 @Mixin(EntityRenderDispatcher.class)
 public class EntityRenderDispatcherMixin {
 
-    // Prevents shadow being cast when Iris is enabled.
     @Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
     private void onShouldRender(
         Entity entity,

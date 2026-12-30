@@ -11,12 +11,9 @@ internal class GitRepository(
     private val projectDir: File,
     private val cmd: CommandRunner,
 ) {
-    /**
-     * @return [Result] containing [GitMetadata] for success, or [Result.Failure] for expected errors
-     * @throws IllegalStateException for unexpected errors
-     */
+
     fun resolveMetadata(): Result<GitMetadata> {
-        // First, check we are "in" the right git repo
+
         cmd(projectDir, "git", "rev-parse", "--show-toplevel")?.apply {
             if (exitCode == 128 && stderr?.startsWith("fatal: not a git repository") == true) {
                 return Result.failure(IllegalStateException("Not a git repository"))

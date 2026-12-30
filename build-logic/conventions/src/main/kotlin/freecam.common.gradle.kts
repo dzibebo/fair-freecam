@@ -9,9 +9,6 @@ base {
     archivesName = meta.id
 }
 
-// ensure that the encoding is set to UTF-8, no matter what the system default is
-// this fixes some edge cases with special characters not displaying correctly
-// see http://yodaconditions.net/blog/fix-for-java-file-encoding-problems-with-gradle.html
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
     options.release = meta.javaVersion
@@ -56,17 +53,11 @@ repositories {
         filter { includeGroup("com.terraformersmc") }
     }
 
-    // Manually register the LWJGL repository. Otherwise, Loom tries to inject it
-    // dynamically, causing premature repository resolution errors.
-    // Avoid matching '-mojang' versions in the exclusiveContent filter, allowing
-    // Gradle to find them on 'libraries.minecraft.net'.
     findByName("MavenCentralLWJGL") ?: exclusiveContent {
         forRepositories(mavenCentral { name = "MavenCentralLWJGL" })
         filter { includeVersionByRegex("""org\.lwjgl""", ".*", """^(?!.*-mojang).*""") }
     }
 
-    // Fletching Table automatically adds KikuGui repositories.
-    // We apply content filtering to prevent an outage affecting unrelated dependencies.
     withType<MavenArtifactRepository>().configureEach {
         if (url.host == "maven.kikugie.dev") {
             content { includeGroupAndSubgroups("dev.kikugie") }

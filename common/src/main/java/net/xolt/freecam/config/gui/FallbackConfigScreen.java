@@ -22,7 +22,7 @@ final class FallbackConfigScreen extends GenericMessageScreen {
 
     @Override
     public void onClose() {
-        //~ if >=26.2 setScreen -> 'gui.setScreen'
+
         minecraft.gui.setScreen(parent);
     }
 }

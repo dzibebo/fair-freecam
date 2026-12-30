@@ -3,8 +3,10 @@ package net.xolt.freecam.util;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.player.ClientInput;
 import net.minecraft.client.player.KeyboardInput;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -22,10 +24,6 @@ import org.jetbrains.annotations.Nullable;
 
 //? if >=26.3
 import net.minecraft.world.entity.MoveSimulationType;
-//~ if >=1.21.11 Input -> ClientInput
-import net.minecraft.client.player.ClientInput;
-//? if >=1.20.6
-import net.minecraft.core.Holder;
 
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
@@ -38,7 +36,6 @@ public class FreeCamera extends AbstractClientPlayer {
 
     private final BooleanSupplier hasInput;
     private final KeyboardInput keyboardInput;
-    //~ if >=1.21.11 ' Input' -> ' ClientInput'
     private final ClientInput dummyInput;
 
     private float yBob;
@@ -54,18 +51,12 @@ public class FreeCamera extends AbstractClientPlayer {
         getAbilities().flying = true;
         hasInput = hasInputPredicate;
         keyboardInput = new KeyboardInput(MC.options);
-        //~ if >=1.21.11 'new Input()' -> 'new ClientInput()'
         dummyInput = new ClientInput();
     }
 
     @Override
     public void tick() {
-        getInput().tick(
-            //? if <1.21.11
-            //false // isMovingSlowly
-            //? if <1.21.11 && >=1.19
-            //, 0.3F // sneakSpeedMultiplier
-        );
+        getInput().tick();
         doMotion();
         super.tick();
     }
@@ -76,31 +67,25 @@ public class FreeCamera extends AbstractClientPlayer {
     }
 
     public void applyPosition(FreecamPosition position) {
-        //~ if >=1.21.11 moveTo -> snapTo
         snapTo(position.x, position.y, position.z, position.yaw, position.pitch);
         xBob = getXRot();
         yBob = getYRot();
-        xBobO = xBob; // Prevents camera from rotating upon entering freecam.
+        xBobO = xBob;
         yBobO = yBob;
     }
 
-    // Mutate the position and rotation based on perspective
     public void applyPerspective(Perspective perspective) {
         FreecamPosition position = new FreecamPosition(this);
 
         switch (perspective) {
             case INSIDE:
-                // No-op
                 break;
             case FIRST_PERSON:
-                // Move just in front of the player's eyes
                 moveForwardUntilCollision(position, 0.4);
                 break;
             case THIRD_PERSON_MIRROR:
-                // Invert the rotation and fallthrough into the THIRD_PERSON case
                 position.mirrorRotation();
             case THIRD_PERSON:
-                // Move back as per F5 mode
                 moveForwardUntilCollision(position, -4.0);
                 break;
         }
@@ -111,7 +96,6 @@ public class FreeCamera extends AbstractClientPlayer {
         maxDistance = negative ? -1 * maxDistance : maxDistance;
         double increment = 0.1;
 
-        // Move forward by increment until we reach maxDistance or hit a collision
         for (double distance = 0.0; distance < maxDistance; distance += increment) {
             FreecamPosition oldPosition = new FreecamPosition(this);
 
@@ -119,7 +103,6 @@ public class FreeCamera extends AbstractClientPlayer {
             applyPosition(position);
 
             if (!wouldNotSuffocateAtTargetPose(getPose())) {
-                // Revert to last non-colliding position and return whether we were unable to move at all
                 applyPosition(oldPosition);
                 return distance > 0;
             }
@@ -129,7 +112,6 @@ public class FreeCamera extends AbstractClientPlayer {
     }
 
     private ClientLevel getClientLevel() {
-        //~ if >=1.20.6 'clientLevel' -> '(ClientLevel) level()'
         return (ClientLevel) level();
     }
 
@@ -141,7 +123,6 @@ public class FreeCamera extends AbstractClientPlayer {
     }
 
     public void spawn() {
-        //~ if >=1.20.6 'putNonPlayerEntity(getId(), this)' -> 'addEntity(this)'
         getClientLevel().addEntity(this);
     }
 
@@ -149,7 +130,6 @@ public class FreeCamera extends AbstractClientPlayer {
         getClientLevel().removeEntity(getId(), RemovalReason.DISCARDED);
     }
 
-    // Prevents fall damage sound when FreeCamera touches ground with noClip disabled.
     @Override
     protected void checkFallDamage(
         //? if <26.4-0
@@ -160,7 +140,6 @@ public class FreeCamera extends AbstractClientPlayer {
     ) {
     }
 
-    // Needed for hand swings to be shown in freecam since the player is replaced by FreeCamera in HeldItemRenderer.renderItem()
     //? if >=26.3 {
     @Override
     public @Nullable SwingDescription getCurrentSwing() {
@@ -183,64 +162,53 @@ public class FreeCamera extends AbstractClientPlayer {
     }
     *///? }
 
-    // Needed for item use animations to be shown in freecam since the player is replaced by FreeCamera in HeldItemRenderer.renderItem()
     @Override
     public int getUseItemRemainingTicks() {
         return MC.player.getUseItemRemainingTicks();
     }
 
-    // Also needed for item use animations to be shown in freecam.
     @Override
     public boolean isUsingItem() {
         return MC.player.isUsingItem();
     }
 
-    // Prevents slow down from ladders/vines.
     @Override
     public boolean onClimbable() {
         return false;
     }
 
-    // Prevents slow down from water.
     @Override
     public boolean isInWater() {
         return false;
     }
 
-    // Makes night vision apply to FreeCamera when Iris is enabled.
     @Override
-    //~ if >=1.20.6 'MobEffect effect' -> 'Holder<MobEffect> effect'
     public MobEffectInstance getEffect(@NotNull Holder<MobEffect> effect) {
         return MC.player.getEffect(effect);
     }
 
-    // Allows pistons to move FreeCamera.
     @Override
     public @NotNull PushReaction getPistonPushReaction() {
         //~ if >=26.3 NORMAL -> PUSH_PULL
         return PushReaction.PUSH_PULL;
     }
 
-    // Allows collision with solid entities (shulkers, boats)
     @Override
     public boolean canCollideWith(@NotNull Entity other) {
         return true;
     }
 
-    // Ensures that the FreeCamera is always in the swimming pose.
     @Override
     public void setPose(@NotNull Pose pose) {
         super.setPose(Pose.SWIMMING);
     }
 
-    // Prevents water submersion sounds from playing.
     @Override
     protected boolean updateIsUnderwater() {
         this.wasUnderwater = this.isEyeInFluid(FluidTags.WATER);
         return this.wasUnderwater;
     }
 
-    // Prevents water submersion sounds from playing.
     @Override
     protected void doWaterSplashEffect() {}
 
@@ -273,26 +241,23 @@ public class FreeCamera extends AbstractClientPlayer {
         return this.getYRot();
     }
 
-    // In newer versions, this also enables movement ticking (like below)
     @Override
     public boolean isEffectiveAi() {
         return true;
     }
 
-    // Enabling movement ticking
     //? if >=26.3 {
     @Override
     public @NotNull MoveSimulationType getMoveSimulationType() {
         return MoveSimulationType.SERVER_AND_CLIENT;
     }
-    //? } else if >=1.21.11 {
+    //? } else {
     /*@Override
     public boolean canSimulateMovement() {
         return true;
     }
     *///? }
 
-    //? if >=1.21.11 {
     @Override
     protected void applyInput() {
         Vec2 moveVector = getInput().getMoveVector();
@@ -300,14 +265,6 @@ public class FreeCamera extends AbstractClientPlayer {
             moveVector = moveVector.scale(0.98F);
         applyInputHelper(moveVector, isJumpKeyDown());
     }
-    //? } else {
-    /*@Override
-    protected void serverAiStep() {
-        Input input = getInput();
-        Vec2 moveVector = new Vec2(input.leftImpulse, input.forwardImpulse);
-        applyInputHelper(moveVector, isJumpKeyDown());
-    }
-    *///? }
 
     private void applyInputHelper(Vec2 moveVector, boolean jumping) {
         this.xxa = moveVector.x;
@@ -320,38 +277,31 @@ public class FreeCamera extends AbstractClientPlayer {
         this.yBob = this.yBob() + (this.getYRot() - this.yBob()) * 0.5F;
     }
 
-    //~ if >=1.21.11 ' Input' -> ' ClientInput'
     private ClientInput getInput() {
         return hasInput.getAsBoolean() ? keyboardInput : dummyInput;
     }
 
     public boolean isForwardKeyDown() {
-        //~ if >=1.21.11 '.up' -> '.keyPresses.forward()'
         return getInput().keyPresses.forward();
     }
 
     public boolean isBackwardKeyDown() {
-        //~ if >=1.21.11 '.down' -> '.keyPresses.backward()'
         return getInput().keyPresses.backward();
     }
 
     public boolean isRightKeyDown() {
-        //~ if >=1.21.11 '.right' -> '.keyPresses.right()'
         return getInput().keyPresses.right();
     }
 
     public boolean isLeftKeyDown() {
-        //~ if >=1.21.11 '.left' -> '.keyPresses.left()'
         return getInput().keyPresses.left();
     }
 
     public boolean isJumpKeyDown() {
-        //~ if >=1.21.11 '.jumping' -> '.keyPresses.jump()'
         return getInput().keyPresses.jump();
     }
 
     public boolean isSneakKeyDown() {
-        //~ if >=1.21.11 '.shiftKeyDown' -> '.keyPresses.shift()'
         return getInput().keyPresses.shift();
     }
 

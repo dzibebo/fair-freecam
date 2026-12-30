@@ -15,14 +15,7 @@ fletchingTable {
 }
 
 loom {
-    // Loom unfortunately uses accessWidenerPath for two different purposes:
-    // - AccessWidenerJarProcessor eagerly reads it while constructing parts of Loom's decompilation pipeline.
-    // - Other tasks use it as their default input.
-    //
-    // The first requires an eagerly-written file, while the second should consume the task-generated access widener.
-    //
-    // We cannot easily override AccessWidenerJarProcessor, so we set the global property to an eagerly-written file
-    // and explicitly configure loom's tasks below.
+
     accessWidenerPath = provider {
         stonecutter.process(
             file = rootDir.resolve("common/src/main/resources/freecam.accesswidener"),
@@ -48,7 +41,7 @@ val i18nResources = configurations.register("i18nResources") {
 dependencies {
     minecraft("com.mojang:minecraft:${meta.mc}")
     loomAdapter.applyMojangMappings()
-    // Needed for @Environment annotations and EnvType enum, which are added to Minecraft by loom.
+
     modCompileOnly(libs.fabric.loader) {
         exclude(module = "sponge-mixin")
         exclude(module = "mixinextras-fabric")
@@ -60,8 +53,6 @@ dependencies {
     i18nResources(project(":i18n"))
 }
 
-// Since we set `loom.accessWidenerPath` to an eval-time written AW file above,
-// explicitly configure loom's tasks to use the task-generated AW file.
 tasks.processResources.map { it.destinationDir.resolve("freecam.accesswidener") }.let { awFile ->
     tasks.withType<ValidateAccessWidenerTask> { accessWidener = awFile }
     tasks.withType<MigrateClassTweakerMappingsTask> { inputFile = awFile }

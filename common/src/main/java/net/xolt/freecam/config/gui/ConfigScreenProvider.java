@@ -20,12 +20,12 @@ public interface ConfigScreenProvider {
     Screen getConfigScreen(Screen parent);
 
     default void openConfigScreen() {
-        //~ if >=26.2 screen -> 'gui.screen()'
+
         openConfigScreen(MC.gui.screen());
     }
 
     default void openConfigScreen(Screen parent) {
-        //~ if >=26.2 setScreen -> 'gui.setScreen'
+
         MC.gui.setScreen(getConfigScreen(parent));
     }
 
@@ -40,8 +40,7 @@ public interface ConfigScreenProvider {
         private static final ConfigScreenProvider INSTANCE;
 
         static {
-            // ConfigScreenProviders that are on the classpath.
-            // I.e., implementations supported by the current Freecam mod or modpack.
+
             Collection<Provider<ConfigScreenProvider>> providers = MultiServiceLoader.get(ConfigScreenProvider.class);
 
             LOGGER.debug("Loaded: {}", providers.stream()

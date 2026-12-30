@@ -43,7 +43,7 @@ public class BasicConfigController<T> implements ConfigController<T> {
             config = loader.read();
         } catch (Exception e) {
             LOGGER.error("Failed to load config, using defaults", e);
-            // TODO: Consider propagating an error to the GUI
+
             config = defaultSupplier.get();
         }
         listeners.forEach(Runnable::run);
@@ -52,7 +52,7 @@ public class BasicConfigController<T> implements ConfigController<T> {
     @Override
     public void save() {
         T config = this.config;
-        // Nothing to save
+
         if (config == null) return;
         try {
             loader.write(config);

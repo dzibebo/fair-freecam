@@ -19,7 +19,6 @@ public abstract class LivingEntityMixin {
 
     @Shadow public abstract float getHealth();
 
-    // Allows for the horizontal speed of creative flight to be configured separately from vertical speed.
     @Inject(method = "getFrictionInfluencedSpeed", at = @At("HEAD"), cancellable = true)
     private void onGetMovementSpeed(CallbackInfoReturnable<Float> cir) {
         if (Freecam.isEnabled() && ModConfig.get().getFlightMode().equals(CREATIVE) && freecam$this() == Freecam.getFreeCamera()) {
@@ -27,7 +26,6 @@ public abstract class LivingEntityMixin {
         }
     }
 
-    // Disables freecam upon receiving damage if disableOnDamage is enabled.
     @Inject(method = "setHealth", at = @At("HEAD"))
     private void onSetHealth(float health, CallbackInfo ci) {
         if (Freecam.isEnabled() && ModConfig.get().shouldDisableOnDamage() && freecam$this() == MC.player) {

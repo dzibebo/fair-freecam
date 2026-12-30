@@ -19,13 +19,6 @@ abstract class I18nExtension @Inject constructor(
     objects: ObjectFactory,
 ) {
 
-    /**
-     * Language-specific directory sources.
-     *
-     * The directory name should be the ISO locale of the specific language.
-     *
-     * Used as input for the [`generateLangFiles`][GenerateLangTask] task.
-     */
     val sources: SetProperty<Directory> = objects.setProperty<Directory>().apply {
         val src = layout.projectDirectory.dir("src/main")
         val dirs = src.asFile.list { file, name -> file.isDirectory }
@@ -40,22 +33,11 @@ abstract class I18nExtension @Inject constructor(
         convention(valid.map { src.dir(it) })
     }
 
-    /**
-     * Transformations for a language key.
-     * Applied during the [`generateLangFiles`][GenerateLangTask] task.
-     */
     val transformations: NamedDomainObjectContainer<KeyTransformationSpec> =
         objects.domainObjectContainer(KeyTransformationSpec::class.java)
 
-    /**
-     * The directory where language files are generated.
-     */
     val generatedDir: DirectoryProperty = objects.directoryProperty()
 
-    /**
-     * Configure transformations for a language key.
-     * Applied during the [`generateLangFiles`][GenerateLangTask] task.
-     */
     fun transform(key: String, configure: Action<KeyTransformationSpec>) {
         transformations.register(key, configure)
     }

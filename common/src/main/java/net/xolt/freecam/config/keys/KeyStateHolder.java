@@ -14,9 +14,6 @@ public class KeyStateHolder {
 
     private KeyStateHolder() {}
 
-    /// Effective sneak key state for gameplay purposes, which is different to its
-    /// [logical state][net.minecraft.client.ToggleKeyMapping#isDown()]
-    /// when 'toggle sneak' is enabled.
     public static boolean isSneakKeyDown() {
         return isSneakKeyDown;
     }

@@ -25,9 +25,7 @@ sourceSets {
 
 dependencies {
     val commonPath = commonNode.project.path
-    // Manually depend on common's pre-processed sources.
-    // NOTE: loaders have no build dependency on common, so API/implementation
-    //  classes and transitive dependencies must be manually propagated.
+
     extraJavaSourceDirs(project(path = commonPath, configuration = "generatedSourcesElements"))
     extraResourceDirs(project(path = commonPath, configuration = "processedResourcesElements"))
 }

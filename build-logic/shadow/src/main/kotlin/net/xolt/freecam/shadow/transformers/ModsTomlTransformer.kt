@@ -30,7 +30,7 @@ class ModsTomlTransformer : ResourceTransformer {
 
     override fun canTransformResource(element: FileTreeElement): Boolean {
         val isMatch = path == element.relativePath.pathString
-        // The first match should be the canonical file, so capture its timestamp
+
         if (isMatch && lastModified == null) lastModified = element.lastModified
         return isMatch
     }

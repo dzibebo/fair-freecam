@@ -16,16 +16,14 @@ import static net.xolt.freecam.config.ModBindings.KEY_TRIPOD_RESET;
 @Mixin(Minecraft.class)
 public class MinecraftMixin {
 
-    // Prevents attacks while controlling the camera.
     @Inject(method = "startAttack", at = @At("HEAD"), cancellable = true)
-    //~ if >1.17.1 CallbackInfo -> 'CallbackInfoReturnable<Boolean>'
+
     private void onDoAttack(CallbackInfoReturnable<Boolean> ci) {
         if (freecam$disableInteract()) {
             ci.cancel();
         }
     }
 
-    // Prevents item use while controlling the camera.
     @Inject(method = "startUseItem", at = @At("HEAD"), cancellable = true)
     private void onUseItem(CallbackInfo ci) {
         if (freecam$disableInteract()) {
@@ -33,8 +31,6 @@ public class MinecraftMixin {
         }
     }
 
-    // Prevents item pick while controlling the camera.
-    //~ if >=26.1 pickBlock -> pickBlockOrEntity
     @Inject(method = "pickBlockOrEntity", at = @At("HEAD"), cancellable = true)
     private void onDoItemPick(CallbackInfo ci) {
         if (freecam$disableInteract()) {
@@ -42,7 +38,6 @@ public class MinecraftMixin {
         }
     }
 
-    // Prevents block breaking while controlling the camera.
     @Inject(method = "continueAttack", at = @At("HEAD"), cancellable = true)
     private void onHandleBlockBreaking(CallbackInfo ci) {
         if (freecam$disableInteract()) {
@@ -50,7 +45,6 @@ public class MinecraftMixin {
         }
     }
 
-    // Prevents hotbar keys from changing selected slot when freecam key is held
     @Inject(method = "handleKeybinds", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/KeyMapping;consumeClick()Z", ordinal = 2), cancellable = true)
     private void onHandleInputEvents(CallbackInfo ci) {
         if (KEY_TOGGLE.get().isDown() || KEY_TRIPOD_RESET.get().isDown()) {
@@ -58,8 +52,6 @@ public class MinecraftMixin {
         }
     }
 
-    // Disables freecam if the player disconnects.
-    //~ if >=1.20.6 '"clearLevel()V"' -> '"disconnect*"'
     @Inject(method = "disconnect*", at = @At(value = "HEAD"))
     private void onDisconnect(CallbackInfo ci) {
         Freecam.onDisconnect();

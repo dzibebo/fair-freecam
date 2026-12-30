@@ -35,7 +35,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Build with Gradle
-        run: ./gradlew chiseledBuild
+        run: ./gradlew chiseledBuild -PisReleaseBuild=true
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v7

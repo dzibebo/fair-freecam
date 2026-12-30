@@ -47,17 +47,6 @@ public class RawJsonPreservingSerializer implements ConfigSerializer<JsonElement
         delegate.write(json, writer);
     }
 
-    /**
-     * Recursively preserve unknown fields from unrecognized config versions.
-     * <p>
-     * Merges keys from {@code previous} unless they are already present in {@code current}.
-     * <p>
-     * Merges recursively when both sides have a {@link JsonObject} at the same key.
-     * Non-object fields present in {@code current} are always kept, taking precedence over conflicting fields in
-     * {@code previous}.
-     *
-     * @return a new {@link JsonElement}, or the original if unchanged.
-     */
     JsonElement merge(JsonElement current, JsonElement previous) {
         if (current == null) return previous;
         if (previous == null) return current;
@@ -69,7 +58,6 @@ public class RawJsonPreservingSerializer implements ConfigSerializer<JsonElement
                 JsonElement previousValue = entry.getValue();
                 JsonElement currentValue = result.get(key);
 
-                // If current doesn't have it, or both are objects, merge recursively
                 if (currentValue == null || (currentValue.isJsonObject() && previousValue.isJsonObject())) {
                     result.add(key, merge(currentValue, previousValue));
                 }
@@ -77,7 +65,6 @@ public class RawJsonPreservingSerializer implements ConfigSerializer<JsonElement
             return result;
         }
 
-        // Otherwise: current overwrites previous value
         return current;
     }
 }

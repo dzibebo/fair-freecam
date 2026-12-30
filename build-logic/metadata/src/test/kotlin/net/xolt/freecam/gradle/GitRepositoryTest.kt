@@ -29,7 +29,7 @@ class GitRepositoryTest {
 
     @Test
     fun `returns failure when git binary is missing from PATH`() {
-        // CommandRunner returns null when git can't be executed
+
         every { cmdRunner(rootDir, "git", "rev-parse", "--show-toplevel") } returns null
 
         val result = repository.resolveMetadata()

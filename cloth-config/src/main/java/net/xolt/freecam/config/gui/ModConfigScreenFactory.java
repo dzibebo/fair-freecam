@@ -17,12 +17,9 @@ import net.xolt.freecam.config.model.Perspective;
 
 import java.util.stream.Stream;
 
-//? if cloth_dependencies
 @SuppressWarnings("UnstableApiUsage")
 public class ModConfigScreenFactory {
 
-    // ClothConfig doesn't have built-in double sliders, so scale up long sliders
-    // UI displays 2dp, so scale by 100x
     private static final double SLIDER_SCALE = 100.0;
     private static final double MIN_SPEED = 0.0;
     private static final double MAX_SPEED = 10.0;
@@ -45,37 +42,23 @@ public class ModConfigScreenFactory {
         return controller.getDefaults();
     }
 
-    /**
-     * Construct a {@link ConfigBuilder} using our custom config & GUI screen.
-     */
     private ConfigBuilder builder() {
         ConfigBuilder builder = ConfigBuilder.create()
                 .setTitle(Component.translatable("freecam.config.gui.title"))
-                // .setGlobalized(true) // Adds a sidebar menu
+
                 .transparentBackground()
                 .setSavingRunnable(controller::save);
 
-        // Shared entry builder instance
         ConfigEntryBuilder entryBuilder = builder.entryBuilder();
 
-        // Create & populate the "default" top-level category
-        // This mutates the builder by adding a new "category" to it
         ConfigCategory category = defaultCategory(builder, entryBuilder);
 
         return builder;
     }
 
-    /**
-     * Creates the default category.
-     * <p>
-     * Note: if multiple categories are registered, they'll show as tabs.
-     * Currently we use sub-category list-entries instead, which show as collapsible menus.
-     */
     private ConfigCategory defaultCategory(ConfigBuilder configBuilder, ConfigEntryBuilder entryBuilder) {
         ConfigCategory category = configBuilder.getOrCreateCategory(Component.empty());
 
-        // Add entries to the category
-        // Currently this will be sub-categories
         Stream.of(
                 controlsCategory(entryBuilder),
                 movementCategory(entryBuilder),
@@ -88,15 +71,10 @@ public class ModConfigScreenFactory {
         return category;
     }
 
-    /**
-     * @param entryBuilder {@link ConfigEntryBuilder cloth-config entry builder}
-     * @return the controls sub-category
-     */
     private static SubCategoryListEntry controlsCategory(ConfigEntryBuilder entryBuilder) {
         SubCategoryBuilder builder = entryBuilder.startSubCategory(Component.translatable("freecam.config.controls.label"))
                 .setTooltip(Component.translatable("freecam.config.controls.tooltip"));
 
-        // Add a KeyCodeEntry for each binding in ModBindings
         ModBindings.stream()
                 .map(bind -> entryBuilder.fillKeybindingField(Component.translatable(bind.getName()), bind))
                 .map(KeyCodeBuilder::build)
@@ -105,10 +83,6 @@ public class ModConfigScreenFactory {
         return builder.build();
     }
 
-    /**
-     * @param entryBuilder {@link ConfigEntryBuilder cloth-config entry builder}
-     * @return the movement sub-category
-     */
     private SubCategoryListEntry movementCategory(ConfigEntryBuilder entryBuilder) {
         SubCategoryBuilder builder = entryBuilder.startSubCategory(Component.translatable("freecam.config.movement.label"))
                 .setTooltip(Component.translatable("freecam.config.movement.tooltip"));
@@ -143,7 +117,6 @@ public class ModConfigScreenFactory {
                 .setTooltip(Component.translatable("freecam.config.movement.speed.vertical.tooltip"))
                 .build();
 
-        // Add entries to the sub-category
         Stream.of(
                 flightMode,
                 horizontalSpeed,
@@ -153,10 +126,6 @@ public class ModConfigScreenFactory {
         return builder.build();
     }
 
-    /**
-     * @param entryBuilder {@link ConfigEntryBuilder cloth-config entry builder}
-     * @return the visual sub-category
-     */
     private SubCategoryListEntry visualCategory(ConfigEntryBuilder entryBuilder) {
         SubCategoryBuilder builder = entryBuilder.startSubCategory(Component.translatable("freecam.config.visual.label"))
                 .setTooltip(Component.translatable("freecam.config.visual.tooltip"));
@@ -187,7 +156,6 @@ public class ModConfigScreenFactory {
                 .setSaveConsumer(value -> config().visual.showHand = value)
                 .build();
 
-        // Add entries to the sub-category
         Stream.of(
                 perspective,
                 showPlayer,
@@ -197,10 +165,6 @@ public class ModConfigScreenFactory {
         return builder.build();
     }
 
-    /**
-     * @param entryBuilder {@link ConfigEntryBuilder cloth-config entry builder}
-     * @return the utility sub-category
-     */
     private SubCategoryListEntry utilityCategory(ConfigEntryBuilder entryBuilder) {
         SubCategoryBuilder builder = entryBuilder.startSubCategory(Component.translatable("freecam.config.utility.label"))
                 .setTooltip(Component.translatable("freecam.config.utility.tooltip"));
@@ -231,10 +195,6 @@ public class ModConfigScreenFactory {
         return builder.build();
     }
 
-    /**
-     * @param entryBuilder {@link ConfigEntryBuilder cloth-config entry builder}
-     * @return the servers sub-category
-     */
     private SubCategoryListEntry serversCategory(ConfigEntryBuilder entryBuilder) {
         SubCategoryBuilder builder = entryBuilder.startSubCategory(Component.translatable("freecam.config.servers.label"))
                 .setTooltip(Component.translatable("freecam.config.servers.tooltip"));
@@ -254,7 +214,7 @@ public class ModConfigScreenFactory {
         StringListListEntry whitelist = entryBuilder.startStrList(
                         Component.translatable("freecam.config.servers.whitelist.label"),
                         config().servers.whitelist)
-                //? if cloth_dependencies
+
                 .setDisplayRequirement(() -> mode.getValue() == ModConfigDTO.ServerRestriction.WHITELIST)
                 .setDefaultValue(defaults().servers.whitelist)
                 .setSaveConsumer(value -> config().servers.whitelist = value)
@@ -263,13 +223,12 @@ public class ModConfigScreenFactory {
         StringListListEntry blacklist = entryBuilder.startStrList(
                         Component.translatable("freecam.config.servers.blacklist.label"),
                         config().servers.blacklist)
-                //? if cloth_dependencies
+
                 .setDisplayRequirement(() -> mode.getValue() == ModConfigDTO.ServerRestriction.BLACKLIST)
                 .setDefaultValue(defaults().servers.blacklist)
                 .setSaveConsumer(value -> config().servers.blacklist = value)
                 .build();
 
-        // Add entries to the sub-category
         Stream.of(
                 mode,
                 whitelist,
@@ -279,10 +238,6 @@ public class ModConfigScreenFactory {
         return builder.build();
     }
 
-    /**
-     * @param entryBuilder {@link ConfigEntryBuilder cloth-config entry builder}
-     * @return the notification sub-category
-     */
     private SubCategoryListEntry notificationCategory(ConfigEntryBuilder entryBuilder) {
         SubCategoryBuilder builder = entryBuilder.startSubCategory(Component.translatable("freecam.config.notification.label"))
                 .setTooltip(Component.translatable("freecam.config.notification.tooltip"));
@@ -303,7 +258,6 @@ public class ModConfigScreenFactory {
                 .setSaveConsumer(value -> config().notification.notifyTripod = value)
                 .build();
 
-        // Add entries to the sub-category
         Stream.of(
                 notifyFreecam,
                 notifyTripod

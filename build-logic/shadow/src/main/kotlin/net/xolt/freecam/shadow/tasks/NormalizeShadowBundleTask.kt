@@ -90,7 +90,7 @@ internal fun FmlModsToml.prefixLogoFiles(prefix: String, logoPaths: Iterable<Str
 
 internal fun TomlTable.normalizeModsToml(onInvalid: (String, TomlElement) -> Unit = { _, _ -> }) = TomlTable(
     toMutableMap().apply {
-        // Cloth Config incorrectly defines some mod-level fields at the top-level
+
         sequenceOf("authors", "displayURL").forEach { key ->
             remove(key)?.also { onInvalid(key, it) }
         }
@@ -111,10 +111,6 @@ internal fun FmlModsToml.prefixLogoFile(prefix: String, logo: String): FmlModsTo
     )
 }
 
-/**
- * Get the name prefix of a jar file, stopping at the version number.
- * For example, `"cloth-config-5.3.63"` would return `"cloth-config"`.
- */
 internal val String.namePrefix: String
     get() = split('-')
         .takeWhile { it.firstOrNull()?.isLetter() ?: true }

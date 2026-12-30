@@ -6,7 +6,6 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
 }
 
-// Minecraft 1.17 is compatible with Java 16, so target that version
 val jvmVersion = 16
 
 val gsonVersions = mapOf(
@@ -46,7 +45,7 @@ repositories {
 }
 
 dependencies {
-    // TODO: version catalog
+
     compileOnly("org.jetbrains:annotations:26.1.0")
     implementation("org.slf4j:slf4j-api") {
         version {

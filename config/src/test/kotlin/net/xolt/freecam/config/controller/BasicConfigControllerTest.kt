@@ -108,7 +108,6 @@ class BasicConfigControllerTest {
         controller.registerListener(listener)
         controller.save()
 
-        // TODO: should this log an error/warning?
         withClue("Should have been inerted") {
             confirmVerified(loader, listener)
         }

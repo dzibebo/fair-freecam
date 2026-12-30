@@ -1,6 +1,5 @@
 package net.xolt.freecam.fabric.mixins;
 
-//? if >=26.2 {
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -22,7 +21,6 @@ import static net.xolt.freecam.Freecam.MC;
 @Mixin(LevelExtractor.class)
 public abstract class LevelExtractorMixin {
 
-    // Makes the player render if showPlayer is enabled.
     @Shadow protected abstract EntityRenderState extractEntity(Entity e, float g);
 
     @Inject(method = "extractVisibleEntities", at = @At(value = "RETURN"))
@@ -36,4 +34,3 @@ public abstract class LevelExtractorMixin {
         }
     }
 }
-//? }

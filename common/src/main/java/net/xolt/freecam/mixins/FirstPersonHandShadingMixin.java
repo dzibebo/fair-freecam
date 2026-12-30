@@ -11,9 +11,6 @@ import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
 
 import static net.xolt.freecam.Freecam.MC;
 
-/// Makes first-person hand & held-item shading use FreeCamera position,
-/// rather than player position.
-
 //~ if >=26.3 ItemInHandRenderer -> FirstPersonHandsAndItemsRenderer
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 public class FirstPersonHandShadingMixin {
@@ -21,10 +18,8 @@ public class FirstPersonHandShadingMixin {
     @ModifyVariable(
         //? if >=26.3 {
         method = "submitArmWithItem",
-        //? } else if >=26.2 {
+        //? } else {
         /*method = "submitHandsWithItems",
-        *///? } else {
-        /*method = "renderHandsWithItems",
         *///? }
         at = @At("HEAD"),
         argsOnly = true,

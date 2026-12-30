@@ -26,22 +26,12 @@ stonecutter replacements {
     }
 }
 
-val fabricApiModules =  buildList {
-    val mc = sc.current.parsed
-    sequenceOf(
-        "fabric-api-base",
-        "fabric-lifecycle-events-v1",
-    ).forEach(::add)
-    when {
-        mc >= "1.21.9" -> add("fabric-resource-loader-v1")
-        else -> add("fabric-resource-loader-v0")
-    }
-    when {
-        mc >= "26.1" -> add("fabric-key-mapping-api-v1")
-        else -> add("fabric-key-binding-api-v1")
-    }
-    sort()
-}
+val fabricApiModules = listOf(
+    "fabric-api-base",
+    "fabric-key-mapping-api-v1",
+    "fabric-lifecycle-events-v1",
+    "fabric-resource-loader-v1",
+)
 
 val fabricApiVersion = requireNotNull(meta.deps["fabric_api"]) {
     "Missing deps.fabric_api for ${project.path}"
@@ -54,7 +44,6 @@ dependencies {
         exclude(module = "mixinextras-fabric")
     }
 
-    // Bundle the MixinExtras we build against
     libs.mixinextras.fabric.let { dep ->
         implementation(dep)
         annotationProcessor(dep)
@@ -65,7 +54,6 @@ dependencies {
         include(modImplementation(fabricApi.module(name, fabricApiVersion))!!)
     }
 
-    // Note: cloth-config and our fabric.mod.json require the entire fabric-api at runtime
     modRuntimeOnly("net.fabricmc.fabric-api:fabric-api") {
         version { prefer(fabricApiVersion) }
         exclude(module = "fabric-loader")
@@ -75,8 +63,6 @@ dependencies {
         exclude(module = "fabric-loader")
     }
 
-    // ModMenu renders the icon at (64px * GUI_SCALE)
-    extraResources(project(":branding", configuration = "icon_128"))
     bundle(api(project(":config"))!!)
 
     sc.node.sibling("cloth-config")?.let {
@@ -91,14 +77,7 @@ dependencies {
 }
 
 loom {
-    // Loom unfortunately uses accessWidenerPath for two different purposes:
-    // - AccessWidenerJarProcessor eagerly reads it while constructing parts of Loom's decompilation pipeline.
-    // - Other tasks use it as their default input.
-    //
-    // The first requires an eagerly-written file, while the second should consume the task-generated access widener.
-    //
-    // We cannot easily override AccessWidenerJarProcessor, so we set the global property to an eagerly-written file
-    // and explicitly configure loom's tasks below.
+
     accessWidenerPath = provider {
         stonecutter.process(
             file = rootDir.resolve("common/src/main/resources/freecam.accesswidener"),
@@ -113,16 +92,12 @@ loom {
             generateRunConfig = true
         }
         getByName("server") {
-//            server()
-//            displayName = "Fabric Server"
-//            generateRunConfig = true
+
             generateRunConfig = false
         }
     }
 }
 
-// Since we set `loom.accessWidenerPath` to an eval-time written AW file above,
-// explicitly configure loom's tasks to use the task-generated AW file.
 tasks.processResources.map { it.destinationDir.resolve("freecam.accesswidener") }.let { awFile ->
     tasks.withType<ValidateAccessWidenerTask> { accessWidener = awFile }
     tasks.withType<MigrateClassTweakerMappingsTask> { inputFile = awFile }
@@ -157,6 +132,9 @@ tasks {
             description = meta.description
             licenses = listOf(meta.license)
             meta.authors.forEach(::author)
+            contributor("hashalite (MinecraftFreecam/Freecam)")
+            contributor("Matt Sturgeon (MinecraftFreecam/Freecam)")
+            contributor("m1dLL3 / balutaeugen (balutaeugen/Fair_Freecam)")
             icon("icon.png")
 
             client()
@@ -172,8 +150,7 @@ tasks {
             }
 
             depends("minecraft", meta.reqs["mc"]?.toString() ?: error("${project.path} missing reqs.mc"))
-            // Match MixinExtras' fabric-loader requirement, because fabric-loader provides mixin itself
-            // https://github.com/LlamaLad7/MixinExtras/blob/0.5.5/platform/fabric/src/main/resources/fabric.mod.json#L23
+
             depends("fabricloader", ">=0.14.25")
             fabricApiModules.forEach { depends(it, "*") }
             recommends("modmenu", "*")
@@ -201,8 +178,6 @@ tasks {
         val mixinextras = libs.versions.mixinextras.get()
 
         from(modJsonTask)
-
-        rename("icon-128.png", "icon.png")
 
         filesMatching("freecam-fabric.mixins.json5") {
             expand(

@@ -18,8 +18,6 @@ abstract class KeyboardInputMixin {
 
     @Final @Shadow private Options options;
 
-    /// When controlling the camera, use the [effective sneak key state][KeyStateHolder#isSneakKeyDown()]
-    /// instead of [Minecraft's state][KeyMapping#isDown()], which may actually represent 'toggle sneak'.
     @Expression("this.options.keyShift.isDown()")
     @Definition(id = "options", field = "Lnet/minecraft/client/player/KeyboardInput;options:Lnet/minecraft/client/Options;")
     @Definition(id = "keyShift", field = "Lnet/minecraft/client/Options;keyShift:Lnet/minecraft/client/KeyMapping;")

@@ -13,14 +13,6 @@ import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.support.uppercaseFirstChar
 import net.fabricmc.loom.util.Constants.Configurations as LoomConfigurations
 
-/**
- * Abstract the differences between the old [LoomRemapGradlePlugin] and the new [LoomNoRemapGradlePlugin],
- * which removed obfuscation remapping features because Minecraft is no longer obfuscated, as of `26.1-snapshot-1`.
- *
- * @author KikuGie
- * @author Matt Sturgeon
- * @see <a href="https://discord.com/channels/1135884510613995590/1192572106056142951/1485634997837893653">original implementation</a>
- */
 abstract class LoomAdapterPlugin : Plugin<Project> {
 
     companion object {
@@ -47,7 +39,6 @@ abstract class LoomAdapterPlugin : Plugin<Project> {
     private fun Project.setupLoomFacade() {
         plugins.apply(LoomNoRemapGradlePlugin.NAME)
 
-        // Create `mod` passthrough configurations
         sequenceOf(
             JavaPlugin.API_CONFIGURATION_NAME,
             JavaPlugin.IMPLEMENTATION_CONFIGURATION_NAME,
@@ -59,13 +50,11 @@ abstract class LoomAdapterPlugin : Plugin<Project> {
             configurations.named(name) { extendsFrom(modConfiguration) }
         }
 
-        // Create `mappings` stub configuration
         configurations.register(LoomConfigurations.MAPPINGS) {
             isCanBeResolved = false
             isCanBeConsumed = false
         }
 
-        // Create `namedElements` passthrough configuration
         configurations.register(LoomConfigurations.NAMED_ELEMENTS) {
             extendsFrom(configurations.named(JavaPlugin.API_ELEMENTS_CONFIGURATION_NAME))
             isCanBeResolved = false

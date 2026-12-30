@@ -12,7 +12,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(GameRenderer.class)
 public class GameRendererMixin {
 
-    // Hide hand in freecam if showHand is disabled
     @Inject(method = "renderItemInHand", at = @At("HEAD"), cancellable = true)
     private void onRenderItemInHand(CallbackInfo ci) {
         if (Freecam.isEnabled() && ModConfig.get().shouldHideHand()) {
@@ -20,7 +19,6 @@ public class GameRendererMixin {
         }
     }
 
-    // Disables block outlines while controlling the camera.
     @Inject(method = "shouldRenderBlockOutline", at = @At("HEAD"), cancellable = true)
     private void onShouldRenderBlockOutline(CallbackInfoReturnable<Boolean> cir) {
         if (Freecam.isEnabled() && !Freecam.isPlayerControlEnabled()) {

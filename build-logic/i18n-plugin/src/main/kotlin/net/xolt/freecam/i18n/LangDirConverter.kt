@@ -24,11 +24,6 @@ class LangDirConverter(
 ) {
     val locale: String = directory.name
 
-    /**
-     * Reads a directory and converts its TOML files into a single `lang.json` file.
-     *
-     * The output file is not written if it would be empty.
-     */
     suspend fun toLangJsonFile() {
         directory.listFiles { it.isTomlFile }
             .asFlow()
@@ -50,7 +45,7 @@ class LangDirConverter(
             }
             .takeIf { it.isNotEmpty() }
             ?.toSortedMap()
-            // SortedMap is not @Serializable
+
             ?.let { it as Map<String, String> }
             ?.writeJsonOutput()
     }
@@ -75,14 +70,13 @@ class LangDirConverter(
         applyMapTransformations(this)
 
     private fun applyMapTransformations(original: Map<String, String>) = buildMap {
-        // Start with the original values
+
         putAll(original)
 
         transformations.groupBy { it.name }.forEach { (key, transformations) ->
 
             val keepOriginal = transformations.asSequence().map { it.keepOriginal }.distinct().singleOrNull()
 
-            // Validate transformations keepOriginal behavior is consistent for each key
             check(keepOriginal != null) {
                 val conflicts = transformations.joinToString(
                     separator = ", ",
@@ -107,8 +101,6 @@ class LangDirConverter(
                 .distinct()
                 .partition { containsKey(it) }
 
-            // Ensure the target renames haven't already been defined in the resulting map
-            // Conflicts from another transformation are tagged with '*'
             check(alreadyDefined.isEmpty()) {
                 val conflicts = alreadyDefined.joinToString(
                     separator = ", ",
@@ -121,18 +113,16 @@ class LangDirConverter(
                 "Transformations for '$key' specify renames that already exist: $conflicts"
             }
 
-            // Verify each transformation defined some action
             if (keepOriginal && transformations.any { it.names.isEmpty() }) {
                 logger.warn("[$locale] Transformation for '$key' does not define any transformation")
             }
 
             val value = original.getOrElse(key) {
-                // Can't transform something that doesn't exist
+
                 logger.warn("[$locale] Missing key '$key' with transformation")
                 return@forEach
             }
 
-            // Apply renames, if configured
             if (renames.isNotEmpty()) {
                 val targets = renames.joinToString(
                     separator = ", ",
@@ -143,7 +133,6 @@ class LangDirConverter(
                 renames.forEach { name -> this[name] = value }
             }
 
-            // Unless keeping, remove the original
             if (!keepOriginal) {
                 logger.debug("[$locale] removing original key '$key'")
                 remove(key)

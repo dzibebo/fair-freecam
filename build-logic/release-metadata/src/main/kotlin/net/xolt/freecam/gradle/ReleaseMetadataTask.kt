@@ -19,9 +19,6 @@ import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.TaskAction
 import org.gradle.kotlin.dsl.getByType
 
-/**
- * Aggregates all per-project ReleaseMetadata files into a single root ReleaseMetadata JSON file.
- */
 abstract class ReleaseMetadataTask : DefaultTask() {
 
     private val json = Json {

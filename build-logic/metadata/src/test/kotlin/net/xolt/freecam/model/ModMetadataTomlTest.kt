@@ -44,7 +44,6 @@ class ModMetadataTomlTest {
         val rawVersion = "1.4.0-rc.2+build.123"
         val meta = metadata(rawVersion)
 
-        // Ensures buildDir matches the normalized semver string representation
         meta.buildDir shouldBe Version.parse(rawVersion).toString()
     }
 

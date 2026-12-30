@@ -15,10 +15,6 @@ interface LoomAdapterExtension {
     val modJar: TaskProvider<Jar>
     val modSourcesJar: TaskProvider<Jar>
 
-    /**
-     * Apply Mojang's official mappings to the `mappings` configuration,
-     * if this loom version does remapping.
-     */
     fun applyMojangMappings(): Dependency?
 }
 

@@ -16,20 +16,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-//? if <=1.18.2 {
-/*import net.minecraft.client.multiplayer.ClientLevel;
-*///? }
 
 import static net.xolt.freecam.Freecam.MC;
 
 @Mixin(MultiPlayerGameMode.class)
 public class MultiPlayerGameModeMixin {
 
-    // Prevents interacting with blocks while controlling the camera.
     @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
     private void onInteractBlock(LocalPlayer player,
-                                 //? if <= 1.18.2
-                                 //ClientLevel level,
                                  InteractionHand hand,
                                  BlockHitResult hitResult,
                                  CallbackInfoReturnable<InteractionResult> cir) {
@@ -38,12 +32,10 @@ public class MultiPlayerGameModeMixin {
         }
     }
 
-    // Prevents interacting with entities while controlling the camera, and prevents interacting with self.
     @Inject(method = "interact", at = @At("HEAD"), cancellable = true)
     private void onInteractEntity(
             Player player,
             Entity entity,
-            //? if >=26.1
             EntityHitResult hitResult,
             InteractionHand hand,
             CallbackInfoReturnable<InteractionResult> cir) {
@@ -52,17 +44,6 @@ public class MultiPlayerGameModeMixin {
         }
     }
 
-    // Prevents interacting with entities while controlling the camera, and prevents interacting with self.
-    //? if <26.1 {
-    /*@Inject(method = "interactAt", at = @At("HEAD"), cancellable = true)
-    private void onInteractEntityAtLocation(Player player, Entity entity, EntityHitResult hitResult, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-        if (entity == MC.player || freecam$disableInteract()) {
-            cir.setReturnValue(InteractionResult.PASS);
-        }
-    }
-    *///? }
-
-    // Prevents attacking self.
     @Inject(method = "attack", at = @At("HEAD"), cancellable = true)
     private void onAttackEntity(Player player, Entity target, CallbackInfo ci) {
         if (target == MC.player) {

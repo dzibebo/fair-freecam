@@ -13,7 +13,6 @@ import static net.xolt.freecam.Freecam.MC;
 @Mixin(LocalPlayer.class)
 public abstract class LocalPlayerMixin extends EntityMixin {
 
-    // Needed for Baritone compatibility.
     @Inject(method = "isControlledCamera", at = @At("HEAD"), cancellable = true)
     private void onIsCamera(CallbackInfoReturnable<Boolean> cir) {
         if (Freecam.isEnabled() && freecam$this() == MC.player) {
@@ -21,7 +20,6 @@ public abstract class LocalPlayerMixin extends EntityMixin {
         }
     }
 
-    // Makes rotation depend upon FreeCamera rather than the player.
     @Override
     protected void onGetViewXRot(float partialTick, CallbackInfoReturnable<Float> cir) {
         if (freecam$useFreecamRotation()) {
@@ -29,7 +27,6 @@ public abstract class LocalPlayerMixin extends EntityMixin {
         }
     }
 
-    // Makes rotation depend upon FreeCamera rather than the player.
     @Inject(method = "getViewYRot", at = @At("HEAD"), cancellable = true)
     private void onGetViewYRot(float partialTick, CallbackInfoReturnable<Float> cir) {
         if (freecam$useFreecamRotation()) {

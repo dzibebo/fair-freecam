@@ -15,13 +15,11 @@ import static net.xolt.freecam.Freecam.MC;
 @Mixin(Entity.class)
 public class EntityMixin {
 
-    /// Overridden by [LocalPlayerMixin].
     @Inject(method = "getViewXRot", at = @At("HEAD"), cancellable = true)
     protected void onGetViewXRot(float partialTick, CallbackInfoReturnable<Float> cir) {
-        // No-op
+
     }
 
-    // Makes mouse input rotate the FreeCamera.
     @Inject(method = "turn", at = @At("HEAD"), cancellable = true)
     private void onChangeLookDirection(double rotation, double pitch, CallbackInfo ci) {
         if (Freecam.isEnabled() && freecam$this() == MC.player && !Freecam.isPlayerControlEnabled()) {
@@ -30,7 +28,6 @@ public class EntityMixin {
         }
     }
 
-    // Prevents FreeCamera from pushing/getting pushed by entities.
     @Inject(method = "push(Lnet/minecraft/world/entity/Entity;)V", at = @At("HEAD"), cancellable = true)
     private void onPushAwayFrom(Entity entity, CallbackInfo ci) {
         if (Freecam.isEnabled() && (entity == Freecam.getFreeCamera() || freecam$this() == Freecam.getFreeCamera())) {
@@ -38,7 +35,6 @@ public class EntityMixin {
         }
     }
 
-    // Freezes the player's position if freezePlayer is enabled.
     @Inject(method = "setDeltaMovement(DDD)V", at = @At("HEAD"), cancellable = true)
     private void onSetVelocity(CallbackInfo ci) {
         if (freecam$shouldFreeze()) {
@@ -46,7 +42,6 @@ public class EntityMixin {
         }
     }
 
-    // Freezes the player's position if freezePlayer is enabled.
     @Inject(method = "moveRelative", at = @At("HEAD"), cancellable = true)
     private void onUpdateVelocity(CallbackInfo ci) {
         if (freecam$shouldFreeze()) {
@@ -54,7 +49,6 @@ public class EntityMixin {
         }
     }
 
-    // Freezes the player's position if freezePlayer is enabled.
     @Inject(method = "setPos(DDD)V", at = @At("HEAD"), cancellable = true)
     private void onSetPosition(CallbackInfo ci) {
         if (freecam$shouldFreeze()) {
@@ -62,7 +56,6 @@ public class EntityMixin {
         }
     }
 
-    // Freezes the player's position if freezePlayer is enabled.
     @Inject(method = "setPosRaw", at = @At("HEAD"), cancellable = true)
     private void onSetPos(CallbackInfo ci) {
         if (freecam$shouldFreeze()) {

@@ -4,8 +4,10 @@ import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ServerData;
+import net.minecraft.client.player.ClientInput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.level.ChunkPos;
 import net.xolt.freecam.config.ModBindings;
 import net.xolt.freecam.config.ModConfig;
@@ -18,13 +20,6 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
-
-//? if >=1.21.11 {
-import net.minecraft.client.player.ClientInput;
-import net.minecraft.world.entity.player.Input;
-//? } else {
-/*import net.minecraft.client.player.Input;
-*///? }
 
 public class Freecam {
 
@@ -39,22 +34,17 @@ public class Freecam {
     private static TripodSlot activeTripod = TripodSlot.NONE;
     private static FreeCamera freeCamera;
     private static CameraType rememberedF5 = null;
-    //~ if >=1.21.11 ' Input' -> ' ClientInput'
     private static @Nullable ClientInput playerInput = null;
-    //~ if >=1.21.11 ' Input' -> ' ClientInput'
     private static @Nullable ClientInput dummyPlayerInput = null;
 
     @ApiStatus.Internal
     public static void preTick(Minecraft mc) {
-        // Disable if the previous tick asked us to,
-        // or Freecam is restricted on the current server
         if ((disableNextTick || isRestrictedOnServer()) && isEnabled()) {
             toggle();
         }
         disableNextTick = false;
 
         if (isEnabled()) {
-            // Prevent player from being controlled when freecam is enabled
             if (mc.player != null) {
                 mc.player.input = playerControlEnabled ? playerInput : dummyPlayerInput;
             }
@@ -179,7 +169,6 @@ public class Freecam {
         boolean chunkLoaded = false;
         if (position != null) {
             ChunkPos chunkPos = position.getChunkPos();
-            //~ if >=26.0 'chunkPos.x, chunkPos.z' -> 'chunkPos.x(), chunkPos.z()'
             chunkLoaded = MC.level.getChunkSource().hasChunk(chunkPos.x(), chunkPos.z());
         }
 
@@ -191,7 +180,6 @@ public class Freecam {
         freeCamera = new FreeCamera(-420 - tripod.ordinal(), () -> !isPlayerControlEnabled());
         if (position != null) {
             freeCamera.applyPosition(position);
-            // A saved camera position can become obstructed after blocks change.
             if (!freeCamera.canRestorePosition()) {
                 resetCamera(tripod);
                 position = null;
@@ -252,7 +240,6 @@ public class Freecam {
         playerInput = MC.player.input;
         MC.player.input = updateDummyInput();
 
-        //~ if >=26.2 getMainCamera -> mainCamera
         if (MC.gameRenderer.mainCamera().isDetached()) {
             MC.options.setCameraType(CameraType.FIRST_PERSON);
         }
@@ -291,9 +278,7 @@ public class Freecam {
         }
     }
 
-    //~ if >=1.21.11 ' Input' -> ' ClientInput'
     private static ClientInput updateDummyInput() {
-        //? if >=1.21.11 {
         ClientInput input = new ClientInput();
         input.keyPresses = new Input(
             false,
@@ -304,16 +289,10 @@ public class Freecam {
             playerInput.keyPresses.shift(),
             false
         );
-        //? } else {
-        /*Input input = new Input();
-        input.shiftKeyDown = playerInput.shiftKeyDown;
-        *///? }
         return dummyPlayerInput = input;
     }
 
-    /** Send a message to be shown over the action bar. */
     private static void sendOverlayMessage(Component message) {
-        //~ if >=26.0 'displayClientMessage(message, true)' -> 'sendOverlayMessage(message)'
         Optional.ofNullable(MC.player).ifPresent(player -> player.sendOverlayMessage(message));
     }
 
