@@ -39,13 +39,13 @@
 
 ---
 
-### автор и благодарности / author & credits
+### авторы / authors & credits
 
-* **dzibebo** — автор форка / fork author (foxward edition)
+* **dzibebo** — автор форка, поддержка и адаптация под foxward / fork author, maintainer (foxward edition)
 
-основано на проектах / based on:
-* **[MinecraftFreecam/Freecam](https://github.com/MinecraftFreecam/Freecam)** — оригинальный мод (`hashalite`, `Matt Sturgeon`)
-* **[balutaeugen/Fair_Freecam](https://github.com/balutaeugen/Fair_Freecam)** — концепция и ограничения Fair Freecam (`balutaeugen` / `m1dLL3`)
+оригинальные авторы и проекты / original authors & upstream projects:
+* **hashalite & Matt Sturgeon** — создатели оригинального мода [MinecraftFreecam/Freecam](https://github.com/MinecraftFreecam/Freecam) / creators of the original [Freecam](https://github.com/MinecraftFreecam/Freecam) mod
+* **balutaeugen (m1dLL3)** — автор концепции и форка [balutaeugen/Fair_Freecam](https://github.com/balutaeugen/Fair_Freecam) / creator of the original [Fair Freecam](https://github.com/balutaeugen/Fair_Freecam) fork
 
 ---
 

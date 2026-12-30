@@ -132,9 +132,6 @@ tasks {
             description = meta.description
             licenses = listOf(meta.license)
             meta.authors.forEach(::author)
-            contributor("hashalite (MinecraftFreecam/Freecam)")
-            contributor("Matt Sturgeon (MinecraftFreecam/Freecam)")
-            contributor("m1dLL3 / balutaeugen (balutaeugen/Fair_Freecam)")
             icon("icon.png")
 
             client()
