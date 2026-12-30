@@ -1,8 +1,8 @@
 [key.category.freecam]
-controls = "Fair Freecam"
+controls = "fair freecam"
 
 [key.freecam]
-toggle = "切换 Fair Freecam"
+toggle = "切换 fair freecam"
 
   [key.freecam.controlPlayer]
   toggle = "控制玩家"

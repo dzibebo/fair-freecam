@@ -1,12 +1,12 @@
 [freecam.config.gui]
-title = "Fair Freecam – Einstellungen"
+title = "fair freecam – Einstellungen"
 
   [freecam.config.gui.fallback]
   title = "Konfigurations-GUI nicht verfügbar."
 
 [freecam.config.controls]
 label = "Tastenbelegung"
-tooltip = "Fair Freecam Tastenbelegung."
+tooltip = "fair freecam Tastenbelegung."
 
 [freecam.config.movement]
 label = "Bewegungsoptionen"
@@ -14,7 +14,7 @@ tooltip = "Wie sich die Kamera bewegt."
 
   [freecam.config.movement.flightMode]
   label = "Flugmodus"
-  tooltip = "Von Fair Freecam verwendeter Flugtyp."
+  tooltip = "Von fair freecam verwendeter Flugtyp."
   DEFAULT = "Standard"
   CREATIVE = "Kreativ"
 
@@ -23,7 +23,7 @@ tooltip = "Wie sich die Kamera bewegt."
 
     [freecam.config.movement.speed.horizontal]
     label = "Horizontale Geschwindigkeit"
-    tooltip = "Horizontale Geschwindigkeit von Fair Freecam."
+    tooltip = "Horizontale Geschwindigkeit von fair freecam."
 
     [freecam.config.movement.speed.vertical]
     label = "Vertikale Geschwindigkeit"
@@ -31,7 +31,7 @@ tooltip = "Wie sich die Kamera bewegt."
 
 [freecam.config.visual]
 label = "Visuelle Optionen"
-tooltip = "Das Aussehen von Fair Freecam."
+tooltip = "Das Aussehen von fair freecam."
 
   [freecam.config.visual.perspective]
   label = "Initiale Perspektive"
@@ -47,19 +47,19 @@ tooltip = "Das Aussehen von Fair Freecam."
 
   [freecam.config.visual.showHand]
   label = "Hand anzeigen"
-  tooltip = "Ob deine Hand in Fair Freecam zu sehen ist."
+  tooltip = "Ob deine Hand in fair freecam zu sehen ist."
 
 [freecam.config.utility]
 label = "Utility Optionen"
-tooltip = "Fair Freecam Verbesserungen."
+tooltip = "fair freecam Verbesserungen."
 
   [freecam.config.utility.disableOnDamage]
   label = "Bei Schaden deaktivieren"
-  tooltip = "Deaktiviert Fair Freecam, wenn man Schaden bekommt."
+  tooltip = "Deaktiviert fair freecam, wenn man Schaden bekommt."
 
   [freecam.config.utility.freezePlayer]
   label = "Spieler einfrieren"
-  "tooltip[0]" = "Verhindert Spieler Bewegung, während Fair Freecam aktiviert ist."
+  "tooltip[0]" = "Verhindert Spieler Bewegung, während fair freecam aktiviert ist."
   "tooltip[1]" = "Nur im Einzelspieler verfügbar (nicht im LAN oder auf Servern)."
 
 [freecam.config.servers]
@@ -68,7 +68,7 @@ tooltip = "Optionen in Bezug auf Mehrspieler Servers."
 
   [freecam.config.servers.mode]
   label = "Einschränkungsmodus"
-  "tooltip[0]" = "Fair Freecam auf bestimmten Servers erlauben oder verbieten."
+  "tooltip[0]" = "fair freecam auf bestimmten Servers erlauben oder verbieten."
   "tooltip[1]" = "(entweder eine Whitelist oder Blacklist verwenden)."
   NONE = "Keine Einschränkungen"
   WHITELIST = "Ausnahmeliste"
@@ -85,7 +85,7 @@ label = "Benachrichtigungsoptionen"
 tooltip = "Benachrichtigungen anzeigen oder verstecken."
 
   [freecam.config.notification.freecam]
-  label = "Fair Freecam-Benachrichtigungen"
+  label = "fair freecam-Benachrichtigungen"
   tooltip = "Benachrichtigt dich, wenn du freecam betrittst/verlässt."
 
   [freecam.config.notification.tripod]

@@ -1,12 +1,12 @@
 [freecam.config.gui]
-title = "Fair Freecam Ayarları"
+title = "fair freecam Ayarları"
 
   [freecam.config.gui.fallback]
   title = "Config GUI müsait değil."
 
 [freecam.config.controls]
 label = "Tuş Atamaları"
-tooltip = "Fair Freecam tuş atamaları."
+tooltip = "fair freecam tuş atamaları."
 
 [freecam.config.movement]
 label = "Hareket Ayarları"
@@ -14,7 +14,7 @@ tooltip = "Kameranın hareketi."
 
   [freecam.config.movement.flightMode]
   label = "Uçuş Modu"
-  tooltip = "Fair Freecam tarafından kullanılan uçuş türü."
+  tooltip = "fair freecam tarafından kullanılan uçuş türü."
   DEFAULT = "Varsayılan"
   CREATIVE = "Yaratıcı"
 
@@ -23,11 +23,11 @@ tooltip = "Kameranın hareketi."
 
     [freecam.config.movement.speed.horizontal]
     label = "Yatay Hız"
-    tooltip = "Fair Freecam yatay hızı."
+    tooltip = "fair freecam yatay hızı."
 
     [freecam.config.movement.speed.vertical]
     label = "Dikey Hız"
-    tooltip = "Fair Freecam dikey hızı."
+    tooltip = "fair freecam dikey hızı."
 
 [freecam.config.visual]
 label = "Görsel Ayarlar"
@@ -47,11 +47,11 @@ tooltip = "Freecam görünümü."
 
   [freecam.config.visual.showHand]
   label = "Eli Göster"
-  tooltip = "Fair Freecam içinde elinizi görmenizi sağlar."
+  tooltip = "fair freecam içinde elinizi görmenizi sağlar."
 
 [freecam.config.utility]
 label = "İşe Yarar Ayarlar"
-tooltip = "Fair Freecam geliştirmeleri."
+tooltip = "fair freecam geliştirmeleri."
 
   [freecam.config.utility.disableOnDamage]
   label = "Hasar aldığında Kapat"
@@ -59,7 +59,7 @@ tooltip = "Fair Freecam geliştirmeleri."
 
   [freecam.config.utility.freezePlayer]
   label = "Oyuncuyu Dondur"
-  "tooltip[0]" = "Fair Freecam açık iken oyuncunun hareketini engeller."
+  "tooltip[0]" = "fair freecam açık iken oyuncunun hareketini engeller."
   "tooltip[1]" = "Yalnızca tek oyunculu modda (LAN veya uzak sunucularda kullanılamaz)."
 
 [freecam.config.servers]
@@ -85,8 +85,8 @@ label = "Bildirim Ayarları"
 tooltip = "Bildirimleri gizle ya da göster."
 
   [freecam.config.notification.freecam]
-  label = "Fair Freecam Bildirimleri"
-  tooltip = "Fair Freecam açılırken/kapanırken sizi bilgilendirir."
+  label = "fair freecam Bildirimleri"
+  tooltip = "fair freecam açılırken/kapanırken sizi bilgilendirir."
 
   [freecam.config.notification.tripod]
   label = "Tripod Bildirimleri"

@@ -1,12 +1,12 @@
 [freecam.config.gui]
-title = "Opcje Fair Freecam"
+title = "Opcje fair freecam"
 
   [freecam.config.gui.fallback]
   title = "Konfiguracja GUI jest niedostępna."
 
 [freecam.config.controls]
 label = "Przypisania Klawiszy"
-tooltip = "Przypisania klawiszy Fair Freecam."
+tooltip = "Przypisania klawiszy fair freecam."
 
 [freecam.config.movement]
 label = "Opcje Ruchu"
@@ -85,7 +85,7 @@ label = "Opcje powiadomień"
 tooltip = "Pokaż/Ukryj powiadomienia."
 
   [freecam.config.notification.freecam]
-  label = "Powiadomienia Fair Freecam"
+  label = "Powiadomienia fair freecam"
   tooltip = "Powiadamia o wejściu/wyjściu z wolnej kamery."
 
   [freecam.config.notification.tripod]

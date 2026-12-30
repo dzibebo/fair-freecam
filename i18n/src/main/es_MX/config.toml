@@ -1,5 +1,5 @@
 [freecam.config.gui]
-title = "Opciones de Fair Freecam"
+title = "Opciones de fair freecam"
 
   [freecam.config.gui.fallback]
   title = "La interfaz de configuración no está disponible."
@@ -85,8 +85,8 @@ label = "Opciones de Notificación"
 tooltip = "Mostrar u ocultar notificaciones."
 
   [freecam.config.notification.freecam]
-  label = "Notificaciones de Fair Freecam"
-  tooltip = "Te notifica al entrar/salir de Fair Freecam."
+  label = "Notificaciones de fair freecam"
+  tooltip = "Te notifica al entrar/salir de fair freecam."
 
   [freecam.config.notification.tripod]
   label = "Notificaciones de tripié"

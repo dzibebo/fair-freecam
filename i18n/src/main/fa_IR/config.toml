@@ -1,5 +1,5 @@
 [freecam.config.gui]
-title = "تنظیمات Fair Freecam"
+title = "تنظیمات fair freecam"
 
   [freecam.config.gui.fallback]
   title = "رابط کاربری گرافیکی پیکربندی در دسترس نیست."
@@ -85,7 +85,7 @@ label = "تنظیمات اعلان ها"
 tooltip = "نمایش یا پنهان کردن اعلان ها."
 
   [freecam.config.notification.freecam]
-  label = "اعلان‌های Fair Freecam"
+  label = "اعلان‌های fair freecam"
   tooltip = "وقتی به فری کم وارد یا از آن خارج می شوید به شما اطلاع می دهد."
 
   [freecam.config.notification.tripod]

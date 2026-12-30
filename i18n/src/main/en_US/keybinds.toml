@@ -1,8 +1,8 @@
 [key.category]
-freecam.controls = "Fair Freecam"
+freecam.controls = "fair freecam"
 
 [key.freecam]
-toggle = "Toggle Fair Freecam"
+toggle = "Toggle fair freecam"
 controlPlayer.toggle = "Control Player"
 tripod.reset = "Reset Tripod"
 config.open = "Config GUI"

@@ -1,8 +1,8 @@
 [key.category.freecam]
-controls = "Fair Freecam"
+controls = "fair freecam"
 
 [key.freecam]
-toggle = "Slå på eller av Fair Freecam"
+toggle = "Slå på eller av fair freecam"
 
   [key.freecam.controlPlayer]
   toggle = "Kontrollera Spelare"

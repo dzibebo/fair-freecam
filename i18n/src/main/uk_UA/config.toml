@@ -1,12 +1,12 @@
 [freecam.config.gui]
-title = "Налаштування Fair Freecam"
+title = "Налаштування fair freecam"
 
   [freecam.config.gui.fallback]
   title = "Налаштування графічного інтерфейсу недоступне."
 
 [freecam.config.controls]
 label = "Призначення клавіш"
-tooltip = "Призначення клавіш Fair Freecam."
+tooltip = "Призначення клавіш fair freecam."
 
 [freecam.config.movement]
 label = "Параметри руху"
@@ -51,7 +51,7 @@ tooltip = "Вигляд freecam."
 
 [freecam.config.utility]
 label = "Параметри корисности"
-tooltip = "Покращення Fair Freecam."
+tooltip = "Покращення fair freecam."
 
   [freecam.config.utility.disableOnDamage]
   label = "Вимкнути при отриманні шкоди"
@@ -85,7 +85,7 @@ label = "Параметри сповіщень"
 tooltip = "Показати або приховати сповіщення."
 
   [freecam.config.notification.freecam]
-  label = "Сповіщення Fair Freecam"
+  label = "Сповіщення fair freecam"
   tooltip = "Сповіщає вас, коли ви входите/виходите з режиму вільної камери."
 
   [freecam.config.notification.tripod]

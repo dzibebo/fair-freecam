@@ -1,6 +1,7 @@
 package net.xolt.freecam.util;
 
 import com.mojang.authlib.GameProfile;
+import net.minecraft.client.multiplayer.ClientChunkCache;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.ClientInput;
@@ -11,10 +12,14 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.Vec2;
+import net.minecraft.world.phys.Vec3;
+import net.xolt.freecam.Freecam;
+import net.xolt.freecam.ModPlatform;
 import net.xolt.freecam.config.ModConfig;
 import net.xolt.freecam.config.model.FairRestrictions;
 import net.xolt.freecam.config.model.Perspective;
@@ -33,6 +38,9 @@ import static net.xolt.freecam.Freecam.MC;
 @ApiStatus.Internal
 @ApiStatus.AvailableSince("0.4.0")
 public class FreeCamera extends AbstractClientPlayer {
+
+    private static final double CHUNK_BORDER_MARGIN_BLOCKS = 24.0;
+    private static final double SNAPBACK_CHUNK_MARGIN_BLOCKS = 16.0;
 
     private final BooleanSupplier hasInput;
     private final KeyboardInput keyboardInput;
@@ -59,6 +67,187 @@ public class FreeCamera extends AbstractClientPlayer {
         getInput().tick();
         doMotion();
         super.tick();
+        enforceSafeBounds();
+    }
+
+    private void enforceSafeBounds() {
+        if (MC.player == null) {
+            return;
+        }
+        double minY = getClientLevel().getMinY();
+        if (getY() < minY) {
+            setPos(getX(), minY, getZ());
+        }
+        double maxRange = FairRestrictions.maxCameraRangeBlocks(resolveActiveRenderDistance());
+        if (!FairRestrictions.isWithinSafeHorizontalRange(MC.player.getX(), MC.player.getZ(), getX(), getZ(), maxRange + 2.0)) {
+            Freecam.moveToPlayer();
+            return;
+        }
+        if (!areChunksLoadedWithin(getX(), getZ(), SNAPBACK_CHUNK_MARGIN_BLOCKS)
+                && areChunksLoadedWithin(MC.player.getX(), MC.player.getZ(), SNAPBACK_CHUNK_MARGIN_BLOCKS)) {
+            Freecam.moveToPlayer();
+        }
+    }
+
+    @Override
+    public void move(@NotNull MoverType type, @NotNull Vec3 movement) {
+        double dx = movement.x;
+        double dy = movement.y;
+        double dz = movement.z;
+
+        double minY = getClientLevel().getMinY();
+        if (getY() + dy < minY && dy < 0.0) {
+            dy = Math.max(0.0, minY - getY());
+        }
+
+        double curX = getX();
+        double curZ = getZ();
+
+        if (MC.player != null) {
+            double maxRange = FairRestrictions.maxCameraRangeBlocks(resolveActiveRenderDistance());
+            double minX = MC.player.getX() - maxRange;
+            double maxX = MC.player.getX() + maxRange;
+            double minZ = MC.player.getZ() - maxRange;
+            double maxZ = MC.player.getZ() + maxRange;
+
+            dx = clampAxisToRange(curX, dx, minX, maxX);
+            dz = clampAxisToRange(curZ, dz, minZ, maxZ);
+        }
+
+        dx = clampAxisToLoadedChunks(curX, curZ, dx, true);
+        dz = clampAxisToLoadedChunks(curX + dx, curZ, dz, false);
+
+        Vec3 currentDelta = getDeltaMovement();
+        double velX = dx != movement.x ? 0.0 : currentDelta.x;
+        double velY = dy != movement.y ? 0.0 : currentDelta.y;
+        double velZ = dz != movement.z ? 0.0 : currentDelta.z;
+        if (velX != currentDelta.x || velY != currentDelta.y || velZ != currentDelta.z) {
+            setDeltaMovement(velX, velY, velZ);
+        }
+
+        super.move(type, new Vec3(dx, dy, dz));
+    }
+
+    private static double clampAxisToRange(double cur, double delta, double min, double max) {
+        if (cur >= min && cur <= max) {
+            double clamped = Math.max(min, Math.min(max, cur + delta));
+            return clamped - cur;
+        }
+        if (cur < min) {
+            return delta > 0.0 ? Math.min(delta, max - cur) : 0.0;
+        }
+        return delta < 0.0 ? Math.max(delta, min - cur) : 0.0;
+    }
+
+    private static boolean isChunkCacheModLoaded() {
+        ModPlatform platform = ModPlatform.get();
+        return platform.isModLoaded("bobby")
+                || platform.isModLoaded("farsight")
+                || platform.isModLoaded("nvidium");
+    }
+
+    private int resolveActiveRenderDistance() {
+        int effectiveRd = MC.options.getEffectiveRenderDistance();
+        int clientRd = MC.options.renderDistance().get();
+        if (clientRd <= effectiveRd || MC.player == null) {
+            return effectiveRd;
+        }
+        if (isChunkCacheModLoaded()) {
+            return clientRd;
+        }
+        int playerChunkX = Math.floorDiv((int) Math.floor(MC.player.getX()), 16);
+        int playerChunkZ = Math.floorDiv((int) Math.floor(MC.player.getZ()), 16);
+        int offset = effectiveRd + 3;
+        ClientChunkCache chunkSource = getClientLevel().getChunkSource();
+        if (chunkSource.hasChunk(playerChunkX + offset, playerChunkZ)
+                || chunkSource.hasChunk(playerChunkX - offset, playerChunkZ)
+                || chunkSource.hasChunk(playerChunkX, playerChunkZ + offset)
+                || chunkSource.hasChunk(playerChunkX, playerChunkZ - offset)
+                || chunkSource.hasChunk(playerChunkX + offset, playerChunkZ + offset)
+                || chunkSource.hasChunk(playerChunkX + offset, playerChunkZ - offset)
+                || chunkSource.hasChunk(playerChunkX - offset, playerChunkZ + offset)
+                || chunkSource.hasChunk(playerChunkX - offset, playerChunkZ - offset)) {
+            return clientRd;
+        }
+        return effectiveRd;
+    }
+
+    private double clampAxisToLoadedChunks(double curX, double curZ, double delta, boolean xAxis) {
+        if (delta == 0.0) {
+            return 0.0;
+        }
+        if (isAxisSegmentLoaded(curX, curZ, delta, xAxis)) {
+            return delta;
+        }
+        if (!areChunksLoadedAround(curX, curZ)) {
+            if (MC.player != null) {
+                double playerCoord = xAxis ? MC.player.getX() : MC.player.getZ();
+                double curCoord = xAxis ? curX : curZ;
+                if (curCoord < playerCoord && delta > 0.0) {
+                    return Math.min(delta, playerCoord - curCoord);
+                }
+                if (curCoord > playerCoord && delta < 0.0) {
+                    return Math.max(delta, playerCoord - curCoord);
+                }
+            }
+            return 0.0;
+        }
+        double lo = 0.0;
+        double hi = 1.0;
+        for (int i = 0; i < 10; i++) {
+            double mid = (lo + hi) * 0.5;
+            if (isAxisSegmentLoaded(curX, curZ, delta * mid, xAxis)) {
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+        return delta * lo;
+    }
+
+    private boolean isAxisSegmentLoaded(double curX, double curZ, double delta, boolean xAxis) {
+        double minX = (xAxis ? Math.min(curX, curX + delta) : curX) - CHUNK_BORDER_MARGIN_BLOCKS;
+        double maxX = (xAxis ? Math.max(curX, curX + delta) : curX) + CHUNK_BORDER_MARGIN_BLOCKS;
+        double minZ = (xAxis ? curZ : Math.min(curZ, curZ + delta)) - CHUNK_BORDER_MARGIN_BLOCKS;
+        double maxZ = (xAxis ? curZ : Math.max(curZ, curZ + delta)) + CHUNK_BORDER_MARGIN_BLOCKS;
+        return areChunksLoadedInBox(minX, maxX, minZ, maxZ);
+    }
+
+    private boolean areChunksLoadedAround(double x, double z) {
+        return areChunksLoadedWithin(x, z, CHUNK_BORDER_MARGIN_BLOCKS);
+    }
+
+    private boolean areChunksLoadedWithin(double x, double z, double margin) {
+        return areChunksLoadedInBox(x - margin, x + margin, z - margin, z + margin);
+    }
+
+    private boolean areChunksLoadedInBox(double minX, double maxX, double minZ, double maxZ) {
+        int minChunkX = Math.floorDiv((int) Math.floor(minX), 16);
+        int maxChunkX = Math.floorDiv((int) Math.floor(maxX), 16);
+        int minChunkZ = Math.floorDiv((int) Math.floor(minZ), 16);
+        int maxChunkZ = Math.floorDiv((int) Math.floor(maxZ), 16);
+        ClientChunkCache chunkSource = getClientLevel().getChunkSource();
+        for (int cx = minChunkX; cx <= maxChunkX; cx++) {
+            for (int cz = minChunkZ; cz <= maxChunkZ; cz++) {
+                if (!chunkSource.hasChunk(cx, cz)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private boolean isPositionWithinLoadedBounds(double x, double z) {
+        if (MC.player == null) {
+            return false;
+        }
+
+        double maxRange = FairRestrictions.maxCameraRangeBlocks(resolveActiveRenderDistance());
+        if (!FairRestrictions.isWithinSafeHorizontalRange(MC.player.getX(), MC.player.getZ(), x, z, maxRange)) {
+            return false;
+        }
+
+        return areChunksLoadedAround(x, z);
     }
 
     @Override
@@ -119,7 +308,7 @@ public class FreeCamera extends AbstractClientPlayer {
         return FairRestrictions.canRestoreTripod(
                 getClientLevel().noCollision(this, getBoundingBox()),
                 wouldNotSuffocateAtTargetPose(getPose())
-        );
+        ) && getY() >= getClientLevel().getMinY() && isPositionWithinLoadedBounds(getX(), getZ());
     }
 
     public void spawn() {

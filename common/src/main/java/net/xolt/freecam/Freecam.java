@@ -233,8 +233,6 @@ public class Freecam {
     }
 
     private static void onEnable() {
-        MC.smartCull = false;
-
         rememberedF5 = MC.options.getCameraType();
 
         playerInput = MC.player.input;
@@ -246,7 +244,6 @@ public class Freecam {
     }
 
     private static void onDisable() {
-        MC.smartCull = true;
         MC.setCameraEntity(MC.player);
         playerControlEnabled = false;
         freeCamera.despawn();

@@ -1,12 +1,12 @@
 [freecam.config.gui]
-title = "Настройки Fair Freecam"
+title = "Настройки fair freecam"
 
   [freecam.config.gui.fallback]
   title = "GUI конфигурации недоступен."
 
 [freecam.config.controls]
 label = "Настройка клавиш"
-tooltip = "Настройка клавиши для Fair Freecam."
+tooltip = "Настройка клавиши для fair freecam."
 
 [freecam.config.movement]
 label = "Настройки движения"
@@ -14,7 +14,7 @@ tooltip = "Как двигается камера."
 
   [freecam.config.movement.flightMode]
   label = "Режим полёта"
-  tooltip = "Тип полёта, используемый Fair Freecam."
+  tooltip = "Тип полёта, используемый fair freecam."
   DEFAULT = "По умолчанию"
   CREATIVE = "Творческий режим"
 
@@ -85,7 +85,7 @@ label = "Настройки уведомлений"
 tooltip = "Показать или скрыть уведомления."
 
   [freecam.config.notification.freecam]
-  label = "Уведомления Fair Freecam"
+  label = "Уведомления fair freecam"
   tooltip = "Уведомляет вас о входе/выходе из режима свободной камеры."
 
   [freecam.config.notification.tripod]

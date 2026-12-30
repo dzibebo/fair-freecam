@@ -1,12 +1,12 @@
 [freecam.config.gui]
-title = "Definições do Fair Freecam"
+title = "Definições do fair freecam"
 
   [freecam.config.gui.fallback]
   title = "A interface de definições está indisponível."
 
 [freecam.config.controls]
 label = "Atalhos"
-tooltip = "Atalhos do Fair Freecam."
+tooltip = "Atalhos do fair freecam."
 
 [freecam.config.movement]
 label = "Definições de Movimento"
@@ -14,7 +14,7 @@ tooltip = "A forma que a câmara se desloca."
 
   [freecam.config.movement.flightMode]
   label = "Modo de Voo"
-  tooltip = "O modo de voo utilizado pelo Fair Freecam."
+  tooltip = "O modo de voo utilizado pelo fair freecam."
   DEFAULT = "Padrão"
   CREATIVE = "Criativo"
 
@@ -85,7 +85,7 @@ label = "Notificações"
 tooltip = "Exibe ou oculta as notificações."
 
   [freecam.config.notification.freecam]
-  label = "Notificações do Fair Freecam"
+  label = "Notificações do fair freecam"
   tooltip = "Notifica-te quando entrares/saíres do freecam."
 
   [freecam.config.notification.tripod]

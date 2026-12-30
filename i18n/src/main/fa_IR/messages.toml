@@ -1,6 +1,6 @@
 [freecam.msg]
-enabled = "Fair Freecam فعال شد."
-disabled = "Fair Freecam غیرفعال شد."
+enabled = "fair freecam فعال شد."
+disabled = "fair freecam غیرفعال شد."
 invalidRegex = "ترکیب regex غیرمعتبر: %s"
 
   [freecam.msg.tripod]
@@ -9,4 +9,4 @@ invalidRegex = "ترکیب regex غیرمعتبر: %s"
   reset = "ریست دوربین %s"
 
   [freecam.msg.restricted]
-  server = "استفاده از Fair Freecam در سرور فعلی محدود است (%s)."
+  server = "استفاده از fair freecam در سرور فعلی محدود است (%s)."

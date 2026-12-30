@@ -1,10 +1,10 @@
 [freecam.config.gui]
-title = "إعدادات Fair Freecam"
+title = "إعدادات fair freecam"
 fallback.title = "واجهة الإعدادات غير متاحة."
 
 [freecam.config.controls]
 label = "اختصارات المفاتيح"
-tooltip = "اختصارات مفاتيح Fair Freecam."
+tooltip = "اختصارات مفاتيح fair freecam."
 
 [freecam.config.movement]
 label = "خيارات الحركة"
@@ -39,7 +39,7 @@ showHand.tooltip = "إظهار يدك أثناء استخدام الكاميرا
 
 [freecam.config.utility]
 label = "خيارات الأدوات"
-tooltip = "تحسينات Fair Freecam."
+tooltip = "تحسينات fair freecam."
 
 disableOnDamage.label = "الإيقاف عند تلقي الضرر"
 disableOnDamage.tooltip = "إيقاف الكاميرا الحرة عند تلقي الضرر."
@@ -66,7 +66,7 @@ blacklist.label = "قائمة الحظر:"
 label = "خيارات الإشعارات"
 tooltip = "إظهار الإشعارات أو إخفاؤها."
 
-freecam.label = "إشعارات Fair Freecam"
+freecam.label = "إشعارات fair freecam"
 freecam.tooltip = "إشعار عند تشغيل الكاميرا الحرة أو إيقافها."
 
 tripod.label = "إشعارات الكاميرات الثابتة"

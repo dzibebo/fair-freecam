@@ -63,4 +63,23 @@ class FairRestrictionsTest {
         assertTrue(saved.get("unknownFutureOption").asBoolean)
         assertFalse(config.utility.freezePlayer)
     }
+
+    @Test
+    fun `max camera range matches active render distance with safe floor`() {
+        assertEquals(24.0, FairRestrictions.maxCameraRangeBlocks(1))
+        assertEquals(32.0, FairRestrictions.maxCameraRangeBlocks(2))
+        assertEquals(64.0, FairRestrictions.maxCameraRangeBlocks(4))
+        assertEquals(96.0, FairRestrictions.maxCameraRangeBlocks(6))
+        assertEquals(128.0, FairRestrictions.maxCameraRangeBlocks(8))
+        assertEquals(192.0, FairRestrictions.maxCameraRangeBlocks(12))
+        assertEquals(512.0, FairRestrictions.maxCameraRangeBlocks(32))
+    }
+
+    @Test
+    fun `horizontal range check matches square boundary`() {
+        assertTrue(FairRestrictions.isWithinSafeHorizontalRange(10.0, -20.0, 15.0, -15.0, 5.0))
+        assertTrue(FairRestrictions.isWithinSafeHorizontalRange(10.0, -20.0, 5.0, -25.0, 5.0))
+        assertFalse(FairRestrictions.isWithinSafeHorizontalRange(10.0, -20.0, 15.1, -20.0, 5.0))
+        assertFalse(FairRestrictions.isWithinSafeHorizontalRange(10.0, -20.0, 10.0, -14.9, 5.0))
+    }
 }

@@ -1,12 +1,12 @@
 [freecam.config.gui]
-title = "Fair Freecam 设置"
+title = "fair freecam 设置"
 
   [freecam.config.gui.fallback]
   title = "配置界面不可用。"
 
 [freecam.config.controls]
 label = "按键绑定"
-tooltip = "Fair Freecam（自由视角）按键绑定。"
+tooltip = "fair freecam（自由视角）按键绑定。"
 
 [freecam.config.movement]
 label = "移动选项"
@@ -14,7 +14,7 @@ tooltip = "视角如何移动。"
 
   [freecam.config.movement.flightMode]
   label = "飞行模式"
-  tooltip = "Fair Freecam（自由视角）使用的飞行方式。"
+  tooltip = "fair freecam（自由视角）使用的飞行方式。"
   DEFAULT = "默认"
   CREATIVE = "创造"
 
@@ -23,7 +23,7 @@ tooltip = "视角如何移动。"
 
     [freecam.config.movement.speed.horizontal]
     label = "水平速度"
-    tooltip = "Fair Freecam（自由视角）的水平速度。"
+    tooltip = "fair freecam（自由视角）的水平速度。"
 
     [freecam.config.movement.speed.vertical]
     label = "垂直速度"
@@ -85,7 +85,7 @@ label = "通知选项"
 tooltip = "显示或隐藏通知。"
 
   [freecam.config.notification.freecam]
-  label = "Fair Freecam 通知"
+  label = "fair freecam 通知"
   tooltip = "进入/退出自由视角时通知你。"
 
   [freecam.config.notification.tripod]

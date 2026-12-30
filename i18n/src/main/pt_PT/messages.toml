@@ -1,6 +1,6 @@
 [freecam.msg]
-enabled = "O Fair Freecam foi ativado."
-disabled = "O Fair Freecam foi desativado."
+enabled = "O fair freecam foi ativado."
+disabled = "O fair freecam foi desativado."
 invalidRegex = "Expressão inválida: %s"
 
   [freecam.msg.tripod]
@@ -9,4 +9,4 @@ invalidRegex = "Expressão inválida: %s"
   reset = "Redefinir câmara %s"
 
   [freecam.msg.restricted]
-  server = "A utilização do Fair Freecam está restringida no servidor atual (%s)."
+  server = "A utilização do fair freecam está restringida no servidor atual (%s)."

@@ -1,8 +1,8 @@
 [key.category.freecam]
-controls = "Fair Freecam"
+controls = "fair freecam"
 
 [key.freecam]
-toggle = "Fair Freecam'i aç/kapat"
+toggle = "fair freecam'i aç/kapat"
 
   [key.freecam.controlPlayer]
   toggle = "Oyuncuyu Kontrol Et"

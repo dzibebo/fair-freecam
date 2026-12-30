@@ -1,6 +1,6 @@
 [freecam.msg]
-enabled = "Fair Freecam etkinleştirildi."
-disabled = "Fair Freecam devre dışı bırakıldı."
+enabled = "fair freecam etkinleştirildi."
+disabled = "fair freecam devre dışı bırakıldı."
 invalidRegex = "Geçersiz düzenli ifade: %s"
 
   [freecam.msg.tripod]
@@ -9,4 +9,4 @@ invalidRegex = "Geçersiz düzenli ifade: %s"
   reset = "Kamera %s sıfırlandı"
 
   [freecam.msg.restricted]
-  server = "Mevcut sunucuda Fair Freecam kullanımı kısıtlanmıştır (%s)."
+  server = "Mevcut sunucuda fair freecam kullanımı kısıtlanmıştır (%s)."

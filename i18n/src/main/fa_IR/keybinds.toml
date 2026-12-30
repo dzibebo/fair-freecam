@@ -1,8 +1,8 @@
 [key.category.freecam]
-controls = "Fair Freecam"
+controls = "fair freecam"
 
 [key.freecam]
-toggle = "روشن یا خاموش کردن Fair Freecam"
+toggle = "روشن یا خاموش کردن fair freecam"
 
   [key.freecam.controlPlayer]
   toggle = "هدایت بازیکن"

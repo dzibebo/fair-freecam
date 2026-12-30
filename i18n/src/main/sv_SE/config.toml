@@ -1,12 +1,12 @@
 [freecam.config.gui]
-title = "Inställningar för Fair Freecam"
+title = "Inställningar för fair freecam"
 
   [freecam.config.gui.fallback]
   title = "Konfigurationsmeny ej tillgänglig."
 
 [freecam.config.controls]
 label = "Tangentbindningar"
-tooltip = "Fair Freecam-tangentbindningar."
+tooltip = "fair freecam-tangentbindningar."
 
 [freecam.config.movement]
 label = "Rörelsealternativ"
@@ -51,7 +51,7 @@ tooltip = "Utseendet på freecam."
 
 [freecam.config.utility]
 label = "Alternativ för verktyg"
-tooltip = "Fair Freecam förbättringar."
+tooltip = "fair freecam förbättringar."
 
   [freecam.config.utility.disableOnDamage]
   label = "Inaktivera vid skada"
@@ -85,7 +85,7 @@ label = "Aviseringsalternativ"
 tooltip = "Visa eller dölj aviseringar."
 
   [freecam.config.notification.freecam]
-  label = "Aviseringar från Fair Freecam"
+  label = "Aviseringar från fair freecam"
   tooltip = "Meddelar dig när du går in/avslutar freecam."
 
   [freecam.config.notification.tripod]

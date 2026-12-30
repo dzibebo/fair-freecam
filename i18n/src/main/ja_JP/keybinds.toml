@@ -1,8 +1,8 @@
 [key.category.freecam]
-controls = "Fair Freecam"
+controls = "fair freecam"
 
 [key.freecam]
-toggle = "Fair Freecamの切り替え"
+toggle = "fair freecamの切り替え"
 
   [key.freecam.controlPlayer]
   toggle = "プレーヤーコントロール"

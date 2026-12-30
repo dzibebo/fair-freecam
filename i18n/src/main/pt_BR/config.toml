@@ -1,12 +1,12 @@
 [freecam.config.gui]
-title = "Opções do Fair Freecam"
+title = "Opções do fair freecam"
 
   [freecam.config.gui.fallback]
   title = "O GUI de opções não está disponível."
 
 [freecam.config.controls]
 label = "Atalhos"
-tooltip = "Atalhos do Fair Freecam."
+tooltip = "Atalhos do fair freecam."
 
 [freecam.config.movement]
 label = "Opções de Movimento"
@@ -85,7 +85,7 @@ label = "Notificações"
 tooltip = "Exibe ou oculta as notificações."
 
   [freecam.config.notification.freecam]
-  label = "Notificações do Fair Freecam"
+  label = "Notificações do fair freecam"
   tooltip = "Notifica você ao entrar/sair do freecam."
 
   [freecam.config.notification.tripod]

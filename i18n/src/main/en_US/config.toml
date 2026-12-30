@@ -1,10 +1,10 @@
 [freecam.config.gui]
-title = "Fair Freecam Options"
+title = "fair freecam Options"
 fallback.title = "Config GUI not available."
 
 [freecam.config.controls]
 label = "Key Bindings"
-tooltip = "Fair Freecam key bindings."
+tooltip = "fair freecam key bindings."
 
 [freecam.config.movement]
 label = "Movement Options"
@@ -40,7 +40,7 @@ showHand.tooltip = "Whether you can see your hand in freecam."
 
 [freecam.config.utility]
 label = "Utility Options"
-tooltip = "Fair Freecam enhancements."
+tooltip = "fair freecam enhancements."
 
 disableOnDamage.label = "Disable on Damage"
 disableOnDamage.tooltip = "Disables freecam when damage is received."
@@ -68,7 +68,7 @@ blacklist.label = "Blacklist:"
 label = "Notification Options"
 tooltip = "Show or hide notifications."
 
-freecam.label = "Fair Freecam Notifications"
+freecam.label = "fair freecam Notifications"
 freecam.tooltip = "Notifies you when entering/exiting freecam."
 
 tripod.label = "Tripod Notifications"

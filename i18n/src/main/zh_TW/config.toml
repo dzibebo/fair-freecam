@@ -1,12 +1,12 @@
 [freecam.config.gui]
-title = "Fair Freecam 設定"
+title = "fair freecam 設定"
 
   [freecam.config.gui.fallback]
   title = "Config GUI not available."
 
 [freecam.config.controls]
 label = "按鍵綁定"
-tooltip = "Fair Freecam 按鍵綁定。"
+tooltip = "fair freecam 按鍵綁定。"
 
 [freecam.config.movement]
 label = "移動選項"
@@ -14,7 +14,7 @@ tooltip = "攝影機的移動方式。"
 
   [freecam.config.movement.flightMode]
   label = "飛行模式"
-  tooltip = "Fair Freecam 使用的飛行類型。"
+  tooltip = "fair freecam 使用的飛行類型。"
   DEFAULT = "預設"
   CREATIVE = "創造模式飛行"
 
@@ -27,11 +27,11 @@ tooltip = "攝影機的移動方式。"
 
     [freecam.config.movement.speed.vertical]
     label = "垂直速度"
-    tooltip = "Fair Freecam 的垂直速度。"
+    tooltip = "fair freecam 的垂直速度。"
 
 [freecam.config.visual]
 label = "視覺選項"
-tooltip = "Fair Freecam 的外觀。"
+tooltip = "fair freecam 的外觀。"
 
   [freecam.config.visual.perspective]
   label = "初始視角"
@@ -47,19 +47,19 @@ tooltip = "Fair Freecam 的外觀。"
 
   [freecam.config.visual.showHand]
   label = "顯示手"
-  tooltip = "是否在 Fair Freecam 中顯示你的手。"
+  tooltip = "是否在 fair freecam 中顯示你的手。"
 
 [freecam.config.utility]
 label = "實用選項"
-tooltip = "Fair Freecam 的增強功能。"
+tooltip = "fair freecam 的增強功能。"
 
   [freecam.config.utility.disableOnDamage]
   label = "受傷時停用"
-  tooltip = "受傷時停用 Fair Freecam。"
+  tooltip = "受傷時停用 fair freecam。"
 
   [freecam.config.utility.freezePlayer]
   label = "凍結玩家"
-  "tooltip[0]" = "在 Fair Freecam 啟用時防止玩家移動。"
+  "tooltip[0]" = "在 fair freecam 啟用時防止玩家移動。"
   "tooltip[1]" = "僅限單人遊戲（不適用於區域網路或遠端伺服器）。"
 
 [freecam.config.servers]
@@ -68,7 +68,7 @@ tooltip = "與多人遊戲伺服器相關的選項。"
 
   [freecam.config.servers.mode]
   label = "限制模式"
-  "tooltip[0]" = "允許或禁止在某些伺服器上使用 Fair Freecam。"
+  "tooltip[0]" = "允許或禁止在某些伺服器上使用 fair freecam。"
   "tooltip[1]" = "（使用白名單或黑名單）。"
   NONE = "沒有限制"
   WHITELIST = "白名單"
@@ -85,8 +85,8 @@ label = "通知選項"
 tooltip = "顯示/隱藏通知"
 
   [freecam.config.notification.freecam]
-  label = "Fair Freecam 通知"
-  tooltip = "在進入/離開 Fair Freecam 時通知你。"
+  label = "fair freecam 通知"
+  tooltip = "在進入/離開 fair freecam 時通知你。"
 
   [freecam.config.notification.tripod]
   label = "三腳架通知"

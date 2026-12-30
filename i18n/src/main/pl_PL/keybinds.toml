@@ -1,8 +1,8 @@
 [key.category.freecam]
-controls = "Fair Freecam"
+controls = "fair freecam"
 
 [key.freecam]
-toggle = "Włącz lub wyłącz Fair Freecam"
+toggle = "Włącz lub wyłącz fair freecam"
 
   [key.freecam.controlPlayer]
   toggle = "Kontroluj Gracza"

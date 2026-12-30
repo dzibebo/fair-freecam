@@ -1,8 +1,8 @@
 [key.category.freecam]
-controls = "Fair Freecam"
+controls = "fair freecam"
 
 [key.freecam]
-toggle = "Увімкнути або вимкнути Fair Freecam"
+toggle = "Увімкнути або вимкнути fair freecam"
 
   [key.freecam.controlPlayer]
   toggle = "Керувати гравцем"

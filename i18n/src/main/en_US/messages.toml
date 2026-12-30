@@ -1,8 +1,8 @@
 [freecam.msg]
-enabled = "Fair Freecam has been enabled."
-disabled = "Fair Freecam has been disabled."
+enabled = "fair freecam has been enabled."
+disabled = "fair freecam has been disabled."
 tripod.open = "Opening camera %s"
 tripod.close = "Closing camera %s"
 tripod.reset = "Reset camera %s"
 invalidRegex = "Invalid regex: %s"
-restricted.server = "Fair Freecam is restricted on the current server (%s)."
+restricted.server = "fair freecam is restricted on the current server (%s)."
